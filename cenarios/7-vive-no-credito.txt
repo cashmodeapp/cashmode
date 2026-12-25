@@ -1,0 +1,366 @@
+# Bia: passa tudo no cartão e o salário chega com dono. Passo normal (10%).
+# Pessoa inventada. Gerado por cenarios/calculo/plano.py a partir da regra escrita; não editar à mão.
+
+organiza sim
+conta conta uso 150,00 2026-12-05
+cartao roxo fecha=3 vence=10 paga=conta
+previsto salario entra 3.200,00 2026-12-05 cada=mes conta=conta
+previsto aluguel sai 1.100,00 2026-12-10 cada=mes conta=conta
+previsto internet sai 100,00 2026-12-20 cada=mes conta=conta
+previsto streaming sai 40,00 2026-12-15 cada=mes cartao=roxo
+2026-12-05 jatinha roxo 1.500,00 fatura=2026-12
+2026-12-05 gasta roxo 720,00 x=10 de=5 fatura=2027-01 data=2026-12-04 fora=sim nome="Celular"
+
+2026-12-05 aconteceu salario
+2026-12-05 espera dia 53,41
+2026-12-05 espera folga 530,00
+2026-12-05 espera permitido 1.126,00
+2026-12-05 gasta roxo 53,41 nome="Gastos do dia"
+2026-12-05 espera resta 0,00
+2026-12-05 espera saldo conta 3.350,00
+2026-12-05 espera comprometido 0,00
+2026-12-06 gasta roxo 53,41 nome="Gastos do dia"
+2026-12-07 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-08 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-09 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-10 aconteceu aluguel
+2026-12-10 paga roxo 2026-12
+2026-12-10 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-11 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-12 espera dia 53,42
+2026-12-12 espera folga 156,08
+2026-12-12 espera permitido 1.126,00
+2026-12-12 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-12 espera resta 0,00
+2026-12-12 espera saldo conta 750,00
+2026-12-12 espera comprometido 0,00
+2026-12-13 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-14 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-15 aconteceu streaming
+2026-12-15 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-16 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-17 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-18 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-19 espera dia 53,42
+2026-12-19 espera folga -217,86
+2026-12-19 espera permitido 1.126,00
+2026-12-19 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-19 espera resta 0,00
+2026-12-19 espera saldo conta 750,00
+2026-12-19 espera comprometido 271,28
+2026-12-20 aconteceu internet
+2026-12-20 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-21 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-22 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-23 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-24 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-25 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-26 espera dia 53,42
+2026-12-26 espera folga -591,80
+2026-12-26 espera permitido 1.126,00
+2026-12-26 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-26 espera resta 0,00
+2026-12-26 espera saldo conta 650,00
+2026-12-26 espera comprometido 645,22
+2026-12-27 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-28 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-29 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-30 gasta roxo 53,42 nome="Gastos do dia"
+2026-12-31 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-01 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-02 espera dia 53,42
+2027-01-02 espera folga -965,74
+2027-01-02 espera permitido 1.126,00
+2027-01-02 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-02 espera resta 0,00
+2027-01-02 espera saldo conta 650,00
+2027-01-02 espera comprometido 1.019,16
+2027-01-03 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-04 espera dia 53,42
+2027-01-04 espera folga -1.072,58
+2027-01-04 espera permitido 1.126,00
+2027-01-04 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-04 espera resta 0,00
+2027-01-04 espera saldo conta 650,00
+2027-01-04 espera comprometido 1.126,00
+2027-01-05 aconteceu salario
+2027-01-05 gasta roxo 53,41 nome="Gastos do dia"
+2027-01-06 gasta roxo 53,41 nome="Gastos do dia"
+2027-01-07 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-08 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-09 espera dia 53,42
+2027-01-09 espera folga 500,34
+2027-01-09 espera permitido 942,00
+2027-01-09 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-09 espera resta 0,00
+2027-01-09 espera saldo conta 3.850,00
+2027-01-09 espera comprometido 0,00
+2027-01-10 aconteceu aluguel
+2027-01-10 paga roxo 2027-01
+2027-01-10 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-11 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-12 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-13 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-14 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-15 aconteceu streaming
+2027-01-15 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-16 espera dia 53,42
+2027-01-16 espera folga 126,40
+2027-01-16 espera permitido 942,00
+2027-01-16 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-16 espera resta 0,00
+2027-01-16 espera saldo conta 1.040,84
+2027-01-16 espera comprometido 0,00
+2027-01-17 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-18 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-19 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-20 aconteceu internet
+2027-01-20 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-21 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-22 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-23 espera dia 53,42
+2027-01-23 espera folga -247,54
+2027-01-23 espera permitido 942,00
+2027-01-23 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-23 espera resta 0,00
+2027-01-23 espera saldo conta 940,84
+2027-01-23 espera comprometido 300,96
+2027-01-24 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-25 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-26 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-27 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-28 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-29 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-30 espera dia 53,42
+2027-01-30 espera folga -621,48
+2027-01-30 espera permitido 942,00
+2027-01-30 gasta roxo 53,42 nome="Gastos do dia"
+2027-01-30 espera resta 0,00
+2027-01-30 espera saldo conta 940,84
+2027-01-30 espera comprometido 674,90
+2027-01-31 gasta roxo 53,42 nome="Gastos do dia"
+2027-02-01 gasta roxo 53,42 nome="Gastos do dia"
+2027-02-02 gasta roxo 53,42 nome="Gastos do dia"
+2027-02-03 gasta roxo 53,42 nome="Gastos do dia"
+2027-02-04 espera dia 53,42
+2027-02-04 espera folga -888,58
+2027-02-04 espera permitido 942,00
+2027-02-04 gasta roxo 53,42 nome="Gastos do dia"
+2027-02-04 espera resta 0,00
+2027-02-04 espera saldo conta 940,84
+2027-02-04 espera comprometido 942,00
+2027-02-05 aconteceu salario
+2027-02-05 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-06 espera dia 59,14
+2027-02-06 espera folga 838,86
+2027-02-06 espera permitido 758,00
+2027-02-06 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-06 espera resta 0,00
+2027-02-06 espera saldo conta 4.140,84
+2027-02-06 espera comprometido 0,00
+2027-02-07 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-08 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-09 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-10 aconteceu aluguel
+2027-02-10 paga roxo 2027-02
+2027-02-10 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-11 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-12 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-13 espera dia 59,14
+2027-02-13 espera folga 424,88
+2027-02-13 espera permitido 758,00
+2027-02-13 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-13 espera resta 0,00
+2027-02-13 espera saldo conta 1.224,84
+2027-02-13 espera comprometido 0,00
+2027-02-14 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-15 aconteceu streaming
+2027-02-15 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-16 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-17 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-18 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-19 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-20 aconteceu internet
+2027-02-20 espera dia 59,14
+2027-02-20 espera folga 10,90
+2027-02-20 espera permitido 758,00
+2027-02-20 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-20 espera resta 0,00
+2027-02-20 espera saldo conta 1.124,84
+2027-02-20 espera comprometido 48,24
+2027-02-21 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-22 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-23 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-24 gasta roxo 59,14 nome="Gastos do dia"
+2027-02-25 gasta roxo 59,15 nome="Gastos do dia"
+2027-02-26 gasta roxo 59,15 nome="Gastos do dia"
+2027-02-27 espera dia 59,15
+2027-02-27 espera folga -403,10
+2027-02-27 espera permitido 758,00
+2027-02-27 gasta roxo 59,15 nome="Gastos do dia"
+2027-02-27 espera resta 0,00
+2027-02-27 espera saldo conta 1.124,84
+2027-02-27 espera comprometido 462,25
+2027-02-28 gasta roxo 59,15 nome="Gastos do dia"
+2027-03-01 gasta roxo 59,15 nome="Gastos do dia"
+2027-03-02 gasta roxo 59,15 nome="Gastos do dia"
+2027-03-03 gasta roxo 59,15 nome="Gastos do dia"
+2027-03-04 espera dia 59,15
+2027-03-04 espera folga -698,85
+2027-03-04 espera permitido 758,00
+2027-03-04 gasta roxo 59,15 nome="Gastos do dia"
+2027-03-04 espera resta 0,00
+2027-03-04 espera saldo conta 1.124,84
+2027-03-04 espera comprometido 758,00
+2027-03-05 aconteceu salario
+2027-03-05 gasta roxo 53,41 nome="Gastos do dia"
+2027-03-06 espera dia 53,41
+2027-03-06 espera folga 1.028,59
+2027-03-06 espera permitido 574,00
+2027-03-06 gasta roxo 53,41 nome="Gastos do dia"
+2027-03-06 espera resta 0,00
+2027-03-06 espera saldo conta 4.324,84
+2027-03-06 espera comprometido 0,00
+2027-03-07 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-08 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-09 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-10 aconteceu aluguel
+2027-03-10 paga roxo 2027-03
+2027-03-10 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-11 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-12 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-13 espera dia 53,42
+2027-03-13 espera folga 654,66
+2027-03-13 espera permitido 574,00
+2027-03-13 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-13 espera resta 0,00
+2027-03-13 espera saldo conta 1.420,30
+2027-03-13 espera comprometido 0,00
+2027-03-14 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-15 aconteceu streaming
+2027-03-15 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-16 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-17 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-18 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-19 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-20 aconteceu internet
+2027-03-20 espera dia 53,42
+2027-03-20 espera folga 280,72
+2027-03-20 espera permitido 574,00
+2027-03-20 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-20 espera resta 0,00
+2027-03-20 espera saldo conta 1.320,30
+2027-03-20 espera comprometido 0,00
+2027-03-21 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-22 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-23 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-24 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-25 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-26 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-27 espera dia 53,42
+2027-03-27 espera folga -93,22
+2027-03-27 espera permitido 574,00
+2027-03-27 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-27 espera resta 0,00
+2027-03-27 espera saldo conta 1.320,30
+2027-03-27 espera comprometido 146,64
+2027-03-28 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-29 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-30 gasta roxo 53,42 nome="Gastos do dia"
+2027-03-31 gasta roxo 53,42 nome="Gastos do dia"
+2027-04-01 gasta roxo 53,42 nome="Gastos do dia"
+2027-04-02 gasta roxo 53,42 nome="Gastos do dia"
+2027-04-03 espera dia 53,42
+2027-04-03 espera folga -467,16
+2027-04-03 espera permitido 574,00
+2027-04-03 gasta roxo 53,42 nome="Gastos do dia"
+2027-04-03 espera resta 0,00
+2027-04-03 espera saldo conta 1.320,30
+2027-04-03 espera comprometido 520,58
+2027-04-04 espera dia 53,42
+2027-04-04 espera folga -520,58
+2027-04-04 espera permitido 574,00
+2027-04-04 gasta roxo 53,42 nome="Gastos do dia"
+2027-04-04 espera resta 0,00
+2027-04-04 espera saldo conta 1.320,30
+2027-04-04 espera comprometido 574,00
+2027-04-05 aconteceu salario
+2027-04-05 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-06 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-07 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-08 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-09 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-10 aconteceu aluguel
+2027-04-10 paga roxo 2027-04
+2027-04-10 espera dia 55,20
+2027-04-10 espera folga 990,00
+2027-04-10 espera permitido 390,00
+2027-04-10 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-10 espera resta 0,00
+2027-04-10 espera saldo conta 1.592,84
+2027-04-10 espera comprometido 0,00
+2027-04-11 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-12 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-13 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-14 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-15 aconteceu streaming
+2027-04-15 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-16 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-17 espera dia 55,20
+2027-04-17 espera folga 603,60
+2027-04-17 espera permitido 390,00
+2027-04-17 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-17 espera resta 0,00
+2027-04-17 espera saldo conta 1.592,84
+2027-04-17 espera comprometido 0,00
+2027-04-18 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-19 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-20 aconteceu internet
+2027-04-20 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-21 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-22 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-23 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-24 espera dia 55,20
+2027-04-24 espera folga 217,20
+2027-04-24 espera permitido 390,00
+2027-04-24 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-24 espera resta 0,00
+2027-04-24 espera saldo conta 1.492,84
+2027-04-24 espera comprometido 0,00
+2027-04-25 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-26 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-27 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-28 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-29 gasta roxo 55,20 nome="Gastos do dia"
+2027-04-30 gasta roxo 55,20 nome="Gastos do dia"
+2027-05-01 espera dia 55,20
+2027-05-01 espera folga -169,20
+2027-05-01 espera permitido 390,00
+2027-05-01 gasta roxo 55,20 nome="Gastos do dia"
+2027-05-01 espera resta 0,00
+2027-05-01 espera saldo conta 1.492,84
+2027-05-01 espera comprometido 224,40
+2027-05-02 gasta roxo 55,20 nome="Gastos do dia"
+2027-05-03 gasta roxo 55,20 nome="Gastos do dia"
+2027-05-04 espera dia 55,20
+2027-05-04 espera folga -334,80
+2027-05-04 espera permitido 390,00
+2027-05-04 gasta roxo 55,20 nome="Gastos do dia"
+2027-05-04 espera resta 0,00
+2027-05-04 espera saldo conta 1.492,84
+2027-05-04 espera comprometido 390,00
+2027-05-05 aconteceu salario
+2027-05-05 gasta roxo 53,41 nome="Gastos do dia"
+2027-05-06 gasta roxo 53,41 nome="Gastos do dia"
+2027-05-07 gasta roxo 53,42 nome="Gastos do dia"
+2027-05-08 espera dia 53,42
+2027-05-08 espera folga 1.289,76
+2027-05-08 espera permitido 206,00
+2027-05-08 gasta roxo 53,42 nome="Gastos do dia"
+2027-05-08 espera resta 0,00
+2027-05-08 espera saldo conta 4.692,84
+2027-05-08 espera comprometido 0,00
+2027-05-09 gasta roxo 53,42 nome="Gastos do dia"
+2027-05-10 aconteceu aluguel
+2027-05-10 paga roxo 2027-05
+2027-05-10 gasta roxo 53,42 nome="Gastos do dia"

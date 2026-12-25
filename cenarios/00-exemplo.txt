@@ -1,0 +1,7 @@
+# 1.000 na conta, salário de 3.000 em 5/jan: 18 dias. 1.000 / 18 = 55,55.
+conta banco uso 1.000,00 2026-12-18
+previsto salario entra 3.000,00 2027-01-05 cada=mes conta=banco
+2026-12-18 espera dia 55,55
+2026-12-18 gasta banco 5,55
+2026-12-18 espera resta 50,00
+2026-12-19 espera saldo banco 994,45

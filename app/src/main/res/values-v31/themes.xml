@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.Financeiro" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:windowSplashScreenBackground">@color/ink</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_none</item>
+        <item name="android:windowSplashScreenAnimationDuration">400</item>
+    </style>
+    <!-- Depois que a abertura já passou, o sistema mostra a marca parada. -->
+    <style name="Theme.Financeiro.Marca">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+    </style>
+</resources>

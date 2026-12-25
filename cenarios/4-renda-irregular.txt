@@ -1,0 +1,649 @@
+nivela nao   # o padrao do app e nivelado; os blocos "nivela sim" conferem a regra da secao 9
+# PERSONA 4, "Renda que muda todo mês". Pessoa e valores fictícios.
+# O salário cai no Banco Azul e muda todo mês. O dia a dia vai todo no crédito do Banco Verde.
+# Cartão azul: só um parcelamento de 12x de 129,90, já na 5a parcela. Cofre: reserva que não se toca.
+# Os valores de "espera" saíram de um cálculo à parte, feito pelas regras em português.
+
+# --- Cadastro, 01/11/2026 ---
+conta azul uso 1.042,37 2026-11-01 banco="Banco Azul"
+conta verde uso 96,14 2026-11-01 banco="Banco Verde"
+conta cofre reserva 6.500,00 2026-11-01 banco="Banco Azul"
+cartao azulcard fecha=12 vence=20 paga=azul limite=2.500,00 banco="Banco Azul" desde=2026-11-01
+cartao verdecard fecha=25 vence=5 paga=verde limite=4.000,00 banco="Banco Verde" desde=2026-11-01
+categoria comer orcado=450,00
+categoria mercado orcado=300,00
+categoria transporte
+categoria compras
+categoria contas
+categoria rendas tipo=entrada
+2026-11-01 jatinha verdecard 684,37 fatura=2026-10
+2026-11-01 jatinha verdecard 118,42 fatura=2026-11
+2026-11-01 jatinha azulcard 129,90 fatura=2026-11
+# Faltam 7 de 12 parcelas de 129,90 depois da fatura de novembro: 909,30.
+2026-11-01 gasta azulcard 909,30 x=12 de=6 fatura=2026-12 fora=sim cat=compras nome="Notebook"
+previsto salario entra 2.684,19 2026-11-03 cada=mes conta=azul cat=rendas
+previsto auxilio entra 412,50 2026-11-15 cada=mes conta=azul cat=rendas
+previsto plantao entra 320,00 2026-11-27 conta=azul cat=rendas certo=nao
+previsto extra entra 3.120,75 2026-12-18 conta=azul cat=rendas certo=nao
+previsto ajuda sai 250,00 2026-11-06 cada=mes conta=azul cat=contas
+previsto academia sai 89,90 2026-11-09 cada=mes conta=azul cat=contas
+previsto internet sai 99,90 2026-11-10 cada=mes conta=azul cat=contas
+previsto streaming sai 27,90 2026-11-12 cada=mes cartao=verdecard cat=contas
+
+# --- Novembro ---
+2026-11-01 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-11-02 gasta verdecard 38,90 cat=comer nome="iFood"
+2026-11-02 gasta verdecard 13,94 cat=transporte nome="Uber"
+2026-11-02 espera saldo azul 1.042,37
+2026-11-02 espera saldo verde 96,14
+2026-11-02 espera saldo cofre 6.500,00
+2026-11-02 espera fatura azulcard 2026-11 129,90
+2026-11-02 espera fatura azulcard 2026-12 129,90
+2026-11-02 espera fatura azulcard 2027-01 129,90
+2026-11-02 espera fatura verdecard 2026-10 684,37
+2026-11-02 espera fatura verdecard 2026-11 178,23
+2026-11-02 espera dia 1.138,51
+2026-11-02 espera resta 1.138,51
+2026-11-02 espera amanha 99,37
+2026-11-02 espera livre 1.138,51
+2026-11-02 espera dias 1
+2026-11-02 espera sobra 5.459,19
+2026-11-02 espera depois 61,42
+2026-11-02 espera guardado 6.500,00
+2026-11-02 espera limite azulcard 1.460,80
+2026-11-02 espera limite verdecard 3.137,40
+2026-11-02 espera estado azulcard 2026-11 aberta
+2026-11-02 espera estado azulcard 2026-12 futura
+2026-11-02 espera estado verdecard 2026-10 fechada
+2026-11-02 espera estado verdecard 2026-11 aberta
+2026-11-02 espera falta 0,00
+2026-11-02 espera categoria compras 2026-11 129,90
+2026-11-02 espera categoria comer 2026-11 45,87
+2026-11-02 espera categoria transporte 2026-11 13,94
+2026-11-02 espera gastou 2026-11 189,71
+2026-11-02 espera entrou 2026-11 0,00
+nivela sim
+2026-11-02 espera dia 96,16
+2026-11-02 espera resta 43,32
+2026-11-02 espera amanha 86,91
+nivela nao
+2026-11-03 aconteceu salario valor=2.547,83
+2026-11-03 gasta verdecard 2,50 cat=comer nome="Maquina de doce"
+2026-11-03 gasta verdecard 87,46 cat=mercado nome="Mercado"
+2026-11-04 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-11-04 gasta azul 12,00 cat=transporte nome="Lotacao"
+2026-11-04 espera saldo azul 3.578,20
+2026-11-04 espera saldo verde 96,14
+2026-11-04 espera saldo cofre 6.500,00
+2026-11-04 espera fatura azulcard 2026-11 129,90
+2026-11-04 espera fatura azulcard 2026-12 129,90
+2026-11-04 espera fatura azulcard 2027-01 129,90
+2026-11-04 espera fatura verdecard 2026-10 684,37
+2026-11-04 espera fatura verdecard 2026-11 275,16
+2026-11-04 espera dia 98,09
+2026-11-04 espera resta 86,09
+2026-11-04 espera amanha 101,17
+2026-11-04 espera livre 2.832,77
+2026-11-04 espera dias 29
+2026-11-04 espera sobra 5.213,90
+2026-11-04 espera depois 71,73
+2026-11-04 espera guardado 6.500,00
+2026-11-04 espera limite azulcard 1.460,80
+2026-11-04 espera limite verdecard 3.040,47
+2026-11-04 espera estado azulcard 2026-11 aberta
+2026-11-04 espera estado azulcard 2026-12 futura
+2026-11-04 espera estado verdecard 2026-10 fechada
+2026-11-04 espera estado verdecard 2026-11 aberta
+2026-11-04 espera falta 0,00
+2026-11-04 espera categoria compras 2026-11 129,90
+2026-11-04 espera categoria comer 2026-11 55,34
+2026-11-04 espera categoria transporte 2026-11 25,94
+2026-11-04 espera categoria mercado 2026-11 87,46
+2026-11-04 espera gastou 2026-11 298,64
+2026-11-04 espera entrou 2026-11 2.547,83
+nivela sim
+2026-11-04 espera dia 84,59
+2026-11-04 espera resta 65,62
+2026-11-04 espera amanha 85,70
+nivela nao
+2026-11-05 move azul verde 1.000,00
+2026-11-05 paga verdecard 2026-10
+2026-11-05 gasta verdecard 24,90 cat=comer nome="Lanche"
+2026-11-06 aconteceu ajuda
+2026-11-06 gasta verdecard 17,32 cat=transporte nome="Uber"
+2026-11-07 gasta verdecard 64,80 cat=comer nome="Pizza"
+2026-11-07 gasta verdecard 22,15 cat=transporte nome="Uber"
+2026-11-08 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-11-09 aconteceu academia
+2026-11-09 gasta verdecard 5,00 cat=comer nome="Maquina de doce"
+# Esqueceu que a internet era prevista e lançou na mão; o app tem que perguntar.
+2026-11-10 gasta azul 104,90 cat=contas nome="Internet" sim=previsto
+2026-11-10 gasta verdecard 41,73 cat=comer nome="iFood"
+2026-11-11 gasta verdecard 9,47 cat=comer nome="Padaria"
+2026-11-12 aconteceu streaming
+2026-11-12 gasta verdecard 33,60 cat=comer nome="Acai"
+2026-11-13 gasta verdecard 112,38 cat=mercado nome="Mercado"
+2026-11-14 gasta verdecard 19,80 cat=transporte nome="Uber"
+2026-11-14 gasta verdecard 45,00 cat=comer nome="Barbearia e lanche"
+# O auxílio era para o dia 15 e não veio.
+2026-11-16 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-11-16 espera saldo azul 2.133,40
+2026-11-16 espera saldo verde 411,77
+2026-11-16 espera saldo cofre 6.500,00
+2026-11-16 espera fatura azulcard 2026-11 129,90
+2026-11-16 espera fatura azulcard 2026-12 129,90
+2026-11-16 espera fatura azulcard 2027-01 129,90
+2026-11-16 espera fatura verdecard 2026-11 713,15
+2026-11-16 espera dia 142,07
+2026-11-16 espera resta 142,07
+2026-11-16 espera amanha 150,95
+2026-11-16 espera livre 2.415,27
+2026-11-16 espera dias 17
+2026-11-16 espera sobra 4.229,11
+2026-11-16 espera depois 58,51
+2026-11-16 espera guardado 6.500,00
+2026-11-16 espera limite azulcard 1.460,80
+2026-11-16 espera limite verdecard 3.286,85
+2026-11-16 espera estado azulcard 2026-11 fechada
+2026-11-16 espera estado azulcard 2026-12 aberta
+2026-11-16 espera estado azulcard 2027-01 futura
+2026-11-16 espera estado verdecard 2026-10 paga
+2026-11-16 espera estado verdecard 2026-11 aberta
+2026-11-16 espera falta 0,00
+2026-11-16 espera categoria compras 2026-11 129,90
+2026-11-16 espera categoria comer 2026-11 293,78
+2026-11-16 espera categoria transporte 2026-11 85,21
+2026-11-16 espera categoria mercado 2026-11 199,84
+2026-11-16 espera categoria contas 2026-11 472,70
+2026-11-16 espera gastou 2026-11 1.181,43
+2026-11-16 espera entrou 2026-11 2.547,83
+nivela sim
+2026-11-16 espera dia 88,25
+2026-11-16 espera resta 81,28
+2026-11-16 espera amanha 89,98
+nivela nao
+muda auxilio 2026-11-15 data=2026-11-23
+2026-11-17 gasta verdecard 13,94 cat=transporte nome="Uber"
+2026-11-17 gasta verdecard 2,50 cat=comer nome="Maquina de doce"
+2026-11-17 espera saldo azul 2.133,40
+2026-11-17 espera saldo verde 411,77
+2026-11-17 espera saldo cofre 6.500,00
+2026-11-17 espera fatura azulcard 2026-11 129,90
+2026-11-17 espera fatura azulcard 2026-12 129,90
+2026-11-17 espera fatura azulcard 2027-01 129,90
+2026-11-17 espera fatura verdecard 2026-11 729,59
+2026-11-17 espera dia 176,73
+2026-11-17 espera resta 176,73
+2026-11-17 espera amanha 188,51
+2026-11-17 espera livre 2.827,77
+2026-11-17 espera dias 16
+2026-11-17 espera sobra 4.625,17
+2026-11-17 espera depois 57,98
+2026-11-17 espera guardado 6.500,00
+2026-11-17 espera limite azulcard 1.460,80
+2026-11-17 espera limite verdecard 3.270,41
+2026-11-17 espera estado azulcard 2026-11 fechada
+2026-11-17 espera estado azulcard 2026-12 aberta
+2026-11-17 espera estado azulcard 2027-01 futura
+2026-11-17 espera estado verdecard 2026-10 paga
+2026-11-17 espera estado verdecard 2026-11 aberta
+2026-11-17 espera falta 0,00
+2026-11-17 espera categoria compras 2026-11 129,90
+2026-11-17 espera categoria comer 2026-11 296,28
+2026-11-17 espera categoria transporte 2026-11 99,15
+2026-11-17 espera categoria mercado 2026-11 199,84
+2026-11-17 espera categoria contas 2026-11 472,70
+2026-11-17 espera gastou 2026-11 1.197,87
+2026-11-17 espera entrou 2026-11 2.547,83
+nivela sim
+2026-11-17 espera dia 98,75
+2026-11-17 espera resta 82,31
+2026-11-17 espera amanha 100,54
+nivela nao
+# Experimenta o corte no fechamento do cartão.
+corte fechamento
+2026-11-18 gasta verdecard 29,90 cat=comer nome="Hamburguer"
+2026-11-18 espera saldo azul 2.133,40
+2026-11-18 espera saldo verde 411,77
+2026-11-18 espera saldo cofre 6.500,00
+2026-11-18 espera fatura azulcard 2026-11 129,90
+2026-11-18 espera fatura azulcard 2026-12 129,90
+2026-11-18 espera fatura azulcard 2027-01 129,90
+2026-11-18 espera fatura verdecard 2026-11 759,49
+2026-11-18 espera dia 403,96
+2026-11-18 espera resta 403,96
+2026-11-18 espera amanha 471,29
+2026-11-18 espera livre 2.827,77
+2026-11-18 espera dias 7
+2026-11-18 espera sobra 4.595,27
+2026-11-18 espera depois 0,00
+2026-11-18 espera guardado 6.500,00
+2026-11-18 espera limite azulcard 1.460,80
+2026-11-18 espera limite verdecard 3.240,51
+2026-11-18 espera estado azulcard 2026-11 fechada
+2026-11-18 espera estado azulcard 2026-12 aberta
+2026-11-18 espera estado azulcard 2027-01 futura
+2026-11-18 espera estado verdecard 2026-10 paga
+2026-11-18 espera estado verdecard 2026-11 aberta
+2026-11-18 espera falta 0,00
+2026-11-18 espera categoria compras 2026-11 129,90
+2026-11-18 espera categoria comer 2026-11 326,18
+2026-11-18 espera categoria transporte 2026-11 99,15
+2026-11-18 espera categoria mercado 2026-11 199,84
+2026-11-18 espera categoria contas 2026-11 472,70
+2026-11-18 espera gastou 2026-11 1.227,77
+2026-11-18 espera entrou 2026-11 2.547,83
+nivela sim
+2026-11-18 espera dia 125,00
+2026-11-18 espera resta 95,10
+2026-11-18 espera amanha 127,64
+nivela nao
+2026-11-19 gasta verdecard 7,50 cat=comer nome="Cafe"
+2026-11-20 paga azulcard 2026-11
+2026-11-20 gasta verdecard 16,48 cat=transporte nome="Uber"
+2026-11-21 gasta verdecard 58,20 cat=comer nome="Churrasco"
+2026-11-22 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-11-23 aconteceu auxilio
+2026-11-23 gasta verdecard 11,25 cat=comer nome="Padaria"
+# Véspera do fechamento: compra grande que ainda cai na fatura que vence 5/12.
+2026-11-24 gasta verdecard 1.189,00 x=4 cat=compras nome="Bota e mochila"
+2026-11-24 espera saldo azul 2.416,00
+2026-11-24 espera saldo verde 411,77
+2026-11-24 espera saldo cofre 6.500,00
+2026-11-24 espera fatura azulcard 2026-12 129,90
+2026-11-24 espera fatura azulcard 2027-01 129,90
+2026-11-24 espera fatura verdecard 2026-11 1.157,14
+2026-11-24 espera fatura verdecard 2026-12 297,25
+2026-11-24 espera fatura verdecard 2027-01 297,25
+2026-11-24 espera dia 2.827,77
+2026-11-24 espera resta 2.827,77
+2026-11-24 espera amanha 139,92
+2026-11-24 espera livre 2.827,77
+2026-11-24 espera dias 1
+2026-11-24 espera sobra 4.197,62
+2026-11-24 espera depois 0,00
+2026-11-24 espera guardado 6.500,00
+2026-11-24 espera limite azulcard 1.590,70
+2026-11-24 espera limite verdecard 1.951,11
+2026-11-24 espera estado azulcard 2026-11 paga
+2026-11-24 espera estado azulcard 2026-12 aberta
+2026-11-24 espera estado azulcard 2027-01 futura
+2026-11-24 espera estado verdecard 2026-10 paga
+2026-11-24 espera estado verdecard 2026-11 aberta
+2026-11-24 espera estado verdecard 2026-12 futura
+2026-11-24 espera falta 0,00
+2026-11-24 espera categoria compras 2026-11 427,15
+2026-11-24 espera categoria comer 2026-11 410,10
+2026-11-24 espera categoria transporte 2026-11 115,63
+2026-11-24 espera categoria mercado 2026-11 199,84
+2026-11-24 espera categoria contas 2026-11 472,70
+2026-11-24 espera gastou 2026-11 1.625,42
+2026-11-24 espera entrou 2026-11 2.960,33
+nivela sim
+2026-11-24 espera dia 144,99
+2026-11-24 espera resta -152,26
+2026-11-24 espera amanha 104,90
+nivela nao
+corte entrada
+# Dia do fechamento: já é da fatura seguinte. 100,00 em 3x não divide certo.
+2026-11-25 gasta verdecard 100,00 x=3 cat=compras nome="Fone"
+2026-11-25 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-11-25 espera saldo azul 2.416,00
+2026-11-25 espera saldo verde 411,77
+2026-11-25 espera saldo cofre 6.500,00
+2026-11-25 espera fatura azulcard 2026-12 129,90
+2026-11-25 espera fatura azulcard 2027-01 129,90
+2026-11-25 espera fatura verdecard 2026-11 1.157,14
+2026-11-25 espera fatura verdecard 2026-12 337,56
+2026-11-25 espera fatura verdecard 2027-01 330,58
+2026-11-25 espera dia 353,47
+2026-11-25 espera resta 353,47
+2026-11-25 espera amanha 403,96
+2026-11-25 espera livre 2.827,77
+2026-11-25 espera dias 8
+2026-11-25 espera sobra 6.516,35
+2026-11-25 espera depois 44,18
+2026-11-25 espera guardado 6.500,00
+2026-11-25 espera limite azulcard 1.590,70
+2026-11-25 espera limite verdecard 1.844,14
+2026-11-25 espera estado azulcard 2026-11 paga
+2026-11-25 espera estado azulcard 2026-12 aberta
+2026-11-25 espera estado azulcard 2027-01 futura
+2026-11-25 espera estado verdecard 2026-10 paga
+2026-11-25 espera estado verdecard 2026-11 fechada
+2026-11-25 espera estado verdecard 2026-12 aberta
+2026-11-25 espera estado verdecard 2027-01 futura
+2026-11-25 espera falta 0,00
+2026-11-25 espera categoria compras 2026-11 460,49
+2026-11-25 espera categoria comer 2026-11 417,07
+2026-11-25 espera categoria transporte 2026-11 115,63
+2026-11-25 espera categoria mercado 2026-11 199,84
+2026-11-25 espera categoria contas 2026-11 472,70
+2026-11-25 espera gastou 2026-11 1.665,73
+2026-11-25 espera entrou 2026-11 2.960,33
+nivela sim
+2026-11-25 espera dia 107,63
+2026-11-25 espera resta 67,32
+2026-11-25 espera amanha 110,46
+nivela nao
+# O salário de dezembro vem menor e um dia depois. Só em dezembro.
+muda salario 2026-12-03 valor=2.391,60 data=2026-12-04
+2026-11-26 gasta verdecard 42,90 cat=comer nome="iFood"
+2026-11-27 aconteceu plantao valor=290,00
+2026-11-27 gasta verdecard 15,61 cat=transporte nome="Uber"
+2026-11-28 gasta verdecard 76,35 cat=comer nome="Bar"
+2026-11-29 devolvem verdecard 33,60 cat=comer nome="Estorno acai"
+2026-11-30 gasta verdecard 6,97 cat=comer nome="Padaria"
+# O banco mostra menos que o app: uma tarifa que passou batida.
+2026-11-30 confere azul 2.691,10
+2026-11-30 espera saldo azul 2.691,10
+2026-11-30 espera saldo verde 411,77
+2026-11-30 espera saldo cofre 6.500,00
+2026-11-30 espera fatura azulcard 2026-12 129,90
+2026-11-30 espera fatura azulcard 2027-01 129,90
+2026-11-30 espera fatura verdecard 2026-11 1.157,14
+2026-11-30 espera fatura verdecard 2026-12 445,79
+2026-11-30 espera fatura verdecard 2027-01 330,58
+2026-11-30 espera dia 775,71
+2026-11-30 espera resta 775,71
+2026-11-30 espera amanha 1.034,29
+2026-11-30 espera livre 3.102,87
+2026-11-30 espera dias 4
+2026-11-30 espera sobra 6.390,63
+2026-11-30 espera depois 35,90
+2026-11-30 espera guardado 6.500,00
+2026-11-30 espera limite azulcard 1.590,70
+2026-11-30 espera limite verdecard 1.735,91
+2026-11-30 espera estado azulcard 2026-11 paga
+2026-11-30 espera estado azulcard 2026-12 aberta
+2026-11-30 espera estado azulcard 2027-01 futura
+2026-11-30 espera estado verdecard 2026-10 paga
+2026-11-30 espera estado verdecard 2026-11 fechada
+2026-11-30 espera estado verdecard 2026-12 aberta
+2026-11-30 espera estado verdecard 2027-01 futura
+2026-11-30 espera falta 0,00
+2026-11-30 espera categoria compras 2026-11 460,49
+2026-11-30 espera categoria comer 2026-11 509,69
+2026-11-30 espera categoria transporte 2026-11 131,24
+2026-11-30 espera categoria mercado 2026-11 199,84
+2026-11-30 espera categoria contas 2026-11 472,70
+2026-11-30 espera gastou 2026-11 1.773,96
+2026-11-30 espera entrou 2026-11 3.250,33
+nivela sim
+2026-11-30 espera dia 122,94
+2026-11-30 espera resta 115,97
+2026-11-30 espera amanha 126,67
+nivela nao
+
+# --- Dezembro ---
+2026-12-01 gasta verdecard 2,50 cat=comer nome="Maquina de doce"
+2026-12-01 gasta verdecard 94,12 cat=mercado nome="Mercado"
+2026-12-02 gasta verdecard 18,40 cat=transporte nome="Uber"
+2026-12-03 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-12-03 gasta azul 20,00 cat=comer nome="Vaquinha do cafe"
+2026-12-03 espera saldo azul 2.671,10
+2026-12-03 espera saldo verde 411,77
+2026-12-03 espera saldo cofre 6.500,00
+2026-12-03 espera fatura azulcard 2026-12 129,90
+2026-12-03 espera fatura azulcard 2027-01 129,90
+2026-12-03 espera fatura azulcard 2027-02 129,90
+2026-12-03 espera fatura verdecard 2026-11 1.157,14
+2026-12-03 espera fatura verdecard 2026-12 567,78
+2026-12-03 espera fatura verdecard 2027-01 330,58
+2026-12-03 espera fatura verdecard 2027-02 330,58
+2026-12-03 espera dia 3.102,87
+2026-12-03 espera resta 3.082,87
+2026-12-03 espera amanha 138,67
+2026-12-03 espera livre 3.082,87
+2026-12-03 espera dias 1
+2026-12-03 espera sobra 6.248,64
+2026-12-03 espera depois 35,90
+2026-12-03 espera guardado 6.500,00
+2026-12-03 espera limite azulcard 1.590,70
+2026-12-03 espera limite verdecard 1.613,92
+2026-12-03 espera estado azulcard 2026-11 paga
+2026-12-03 espera estado azulcard 2026-12 aberta
+2026-12-03 espera estado azulcard 2027-01 futura
+2026-12-03 espera estado verdecard 2026-10 paga
+2026-12-03 espera estado verdecard 2026-11 fechada
+2026-12-03 espera estado verdecard 2026-12 aberta
+2026-12-03 espera estado verdecard 2027-01 futura
+2026-12-03 espera falta 0,00
+2026-12-03 espera categoria compras 2026-11 460,49
+2026-12-03 espera categoria comer 2026-11 509,69
+2026-12-03 espera categoria transporte 2026-11 131,24
+2026-12-03 espera categoria mercado 2026-11 199,84
+2026-12-03 espera categoria contas 2026-11 472,70
+2026-12-03 espera gastou 2026-11 1.773,96
+2026-12-03 espera entrou 2026-11 3.250,33
+2026-12-03 espera categoria compras 2026-12 460,48
+2026-12-03 espera categoria comer 2026-12 29,47
+2026-12-03 espera categoria mercado 2026-12 94,12
+2026-12-03 espera categoria transporte 2026-12 18,40
+2026-12-03 espera gastou 2026-12 602,47
+2026-12-03 espera entrou 2026-12 0,00
+nivela sim
+2026-12-03 espera dia 134,84
+2026-12-03 espera resta 107,87
+2026-12-03 espera amanha 99,85
+nivela nao
+2026-12-04 aconteceu salario valor=2.418,55
+2026-12-04 gasta verdecard 38,90 cat=comer nome="iFood"
+2026-12-05 move azul verde 900,00
+2026-12-05 paga verdecard 2026-11
+2026-12-05 gasta verdecard 61,00 cat=comer nome="Pizza"
+2026-12-05 espera saldo azul 4.189,65
+2026-12-05 espera saldo verde 154,63
+2026-12-05 espera saldo cofre 6.500,00
+2026-12-05 espera fatura azulcard 2026-12 129,90
+2026-12-05 espera fatura azulcard 2027-01 129,90
+2026-12-05 espera fatura azulcard 2027-02 129,90
+2026-12-05 espera fatura verdecard 2026-12 667,68
+2026-12-05 espera fatura verdecard 2027-01 330,58
+2026-12-05 espera fatura verdecard 2027-02 330,58
+2026-12-05 espera dia 144,38
+2026-12-05 espera resta 144,38
+2026-12-05 espera amanha 149,53
+2026-12-05 espera livre 4.187,08
+2026-12-05 espera dias 29
+2026-12-05 espera sobra 6.175,69
+2026-12-05 espera depois 59,07
+2026-12-05 espera guardado 6.500,00
+2026-12-05 espera limite azulcard 1.590,70
+2026-12-05 espera limite verdecard 2.671,16
+2026-12-05 espera estado azulcard 2026-11 paga
+2026-12-05 espera estado azulcard 2026-12 aberta
+2026-12-05 espera estado azulcard 2027-01 futura
+2026-12-05 espera estado verdecard 2026-10 paga
+2026-12-05 espera estado verdecard 2026-11 paga
+2026-12-05 espera estado verdecard 2026-12 aberta
+2026-12-05 espera estado verdecard 2027-01 futura
+2026-12-05 espera falta 0,00
+2026-12-05 espera categoria compras 2026-11 460,49
+2026-12-05 espera categoria comer 2026-11 509,69
+2026-12-05 espera categoria transporte 2026-11 131,24
+2026-12-05 espera categoria mercado 2026-11 199,84
+2026-12-05 espera categoria contas 2026-11 472,70
+2026-12-05 espera gastou 2026-11 1.773,96
+2026-12-05 espera entrou 2026-11 3.250,33
+2026-12-05 espera categoria compras 2026-12 460,48
+2026-12-05 espera categoria comer 2026-12 129,37
+2026-12-05 espera categoria mercado 2026-12 94,12
+2026-12-05 espera categoria transporte 2026-12 18,40
+2026-12-05 espera gastou 2026-12 702,37
+2026-12-05 espera entrou 2026-12 2.418,55
+nivela sim
+2026-12-05 espera dia 101,32
+2026-12-05 espera resta 40,32
+2026-12-05 espera amanha 102,00
+nivela nao
+2026-12-06 aconteceu ajuda
+2026-12-06 gasta verdecard 13,94 cat=transporte nome="Uber"
+# Saiu a confirmação: o extra de fim de ano virou certo.
+encerra extra
+previsto extracerto entra 3.120,75 2026-12-18 conta=azul cat=rendas
+2026-12-07 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-12-07 espera saldo azul 3.939,65
+2026-12-07 espera saldo verde 154,63
+2026-12-07 espera saldo cofre 6.500,00
+2026-12-07 espera fatura azulcard 2026-12 129,90
+2026-12-07 espera fatura azulcard 2027-01 129,90
+2026-12-07 espera fatura azulcard 2027-02 129,90
+2026-12-07 espera fatura verdecard 2026-12 688,59
+2026-12-07 espera fatura verdecard 2027-01 330,58
+2026-12-07 espera fatura verdecard 2027-02 330,58
+2026-12-07 espera dia 270,66
+2026-12-07 espera resta 270,66
+2026-12-07 espera amanha 281,07
+2026-12-07 espera livre 7.307,83
+2026-12-07 espera dias 27
+2026-12-07 espera sobra 9.275,53
+2026-12-07 espera depois 58,40
+2026-12-07 espera guardado 6.500,00
+2026-12-07 espera limite azulcard 1.590,70
+2026-12-07 espera limite verdecard 2.650,25
+2026-12-07 espera estado azulcard 2026-11 paga
+2026-12-07 espera estado azulcard 2026-12 aberta
+2026-12-07 espera estado azulcard 2027-01 futura
+2026-12-07 espera estado verdecard 2026-10 paga
+2026-12-07 espera estado verdecard 2026-11 paga
+2026-12-07 espera estado verdecard 2026-12 aberta
+2026-12-07 espera estado verdecard 2027-01 futura
+2026-12-07 espera falta 0,00
+2026-12-07 espera categoria compras 2026-11 460,49
+2026-12-07 espera categoria comer 2026-11 509,69
+2026-12-07 espera categoria transporte 2026-11 131,24
+2026-12-07 espera categoria mercado 2026-11 199,84
+2026-12-07 espera categoria contas 2026-11 472,70
+2026-12-07 espera gastou 2026-11 1.773,96
+2026-12-07 espera entrou 2026-11 3.250,33
+2026-12-07 espera categoria compras 2026-12 460,48
+2026-12-07 espera categoria comer 2026-12 136,34
+2026-12-07 espera categoria mercado 2026-12 94,12
+2026-12-07 espera categoria transporte 2026-12 32,34
+2026-12-07 espera categoria contas 2026-12 250,00
+2026-12-07 espera gastou 2026-12 973,28
+2026-12-07 espera entrou 2026-12 2.418,55
+nivela sim
+2026-12-07 espera dia 157,33
+2026-12-07 espera resta 150,36
+2026-12-07 espera amanha 159,97
+nivela nao
+2026-12-08 gasta verdecard 52,37 cat=mercado nome="Mercado"
+2026-12-09 aconteceu academia
+2026-12-10 aconteceu internet
+2026-12-10 gasta verdecard 4,00 cat=comer nome="Maquina de doce"
+2026-12-11 gasta verdecard 27,80 cat=comer nome="Lanche"
+2026-12-12 aconteceu streaming
+2026-12-12 gasta verdecard 21,36 cat=transporte nome="Uber"
+2026-12-13 gasta verdecard 49,90 cat=comer nome="Rodizio"
+2026-12-14 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-12-15 aconteceu auxilio
+2026-12-16 gasta verdecard 35,20 cat=comer nome="iFood"
+2026-12-17 gasta verdecard 219,90 x=2 cat=compras nome="Presente"
+2026-12-18 recebe azul 3.087,42 cat=rendas nome="Pagamento extra" sim=previsto
+2026-12-18 gasta verdecard 118,60 cat=comer nome="Comemoracao"
+2026-12-18 espera saldo azul 7.249,77
+2026-12-18 espera saldo verde 154,63
+2026-12-18 espera saldo cofre 6.500,00
+2026-12-18 espera fatura azulcard 2026-12 129,90
+2026-12-18 espera fatura azulcard 2027-01 129,90
+2026-12-18 espera fatura azulcard 2027-02 129,90
+2026-12-18 espera fatura verdecard 2026-12 1.142,64
+2026-12-18 espera fatura verdecard 2027-01 440,53
+2026-12-18 espera fatura verdecard 2027-02 330,58
+2026-12-18 espera dia 454,65
+2026-12-18 espera resta 454,65
+2026-12-18 espera amanha 484,96
+2026-12-18 espera livre 7.274,50
+2026-12-18 espera dias 16
+2026-12-18 espera sobra 8.658,85
+2026-12-18 espera depois 44,65
+2026-12-18 espera guardado 6.500,00
+2026-12-18 espera limite azulcard 1.590,70
+2026-12-18 espera limite verdecard 2.086,25
+2026-12-18 espera estado azulcard 2026-11 paga
+2026-12-18 espera estado azulcard 2026-12 fechada
+2026-12-18 espera estado azulcard 2027-01 aberta
+2026-12-18 espera estado azulcard 2027-02 futura
+2026-12-18 espera estado verdecard 2026-10 paga
+2026-12-18 espera estado verdecard 2026-11 paga
+2026-12-18 espera estado verdecard 2026-12 aberta
+2026-12-18 espera estado verdecard 2027-01 futura
+2026-12-18 espera falta 0,00
+2026-12-18 espera categoria compras 2026-11 460,49
+2026-12-18 espera categoria comer 2026-11 509,69
+2026-12-18 espera categoria transporte 2026-11 131,24
+2026-12-18 espera categoria mercado 2026-11 199,84
+2026-12-18 espera categoria contas 2026-11 472,70
+2026-12-18 espera gastou 2026-11 1.773,96
+2026-12-18 espera entrou 2026-11 3.250,33
+2026-12-18 espera categoria compras 2026-12 570,43
+2026-12-18 espera categoria comer 2026-12 378,81
+2026-12-18 espera categoria mercado 2026-12 146,49
+2026-12-18 espera categoria transporte 2026-12 53,70
+2026-12-18 espera categoria contas 2026-12 467,70
+2026-12-18 espera gastou 2026-12 1.617,13
+2026-12-18 espera entrou 2026-12 5.918,47
+nivela sim
+2026-12-18 espera dia 186,75
+2026-12-18 espera resta 68,15
+2026-12-18 espera amanha 188,23
+nivela nao
+2026-12-19 gasta verdecard 24,75 cat=transporte nome="Uber"
+2026-12-20 paga azulcard 2026-12
+2026-12-21 gasta verdecard 143,29 cat=mercado nome="Mercado da ceia"
+2026-12-22 gasta verdecard 6,97 cat=comer nome="Padaria"
+2026-12-23 gasta verdecard 89,90 cat=compras nome="Presente da mae"
+2026-12-24 gasta verdecard 31,45 cat=transporte nome="Uber"
+2026-12-26 gasta verdecard 16,90 cat=comer nome="Lanche"
+2026-12-28 gasta verdecard 12,47 cat=comer nome="Padaria"
+2026-12-29 gasta azul 30,00 cat=comer nome="Churrasco da turma"
+2026-12-30 gasta verdecard 13,94 cat=transporte nome="Uber"
+2026-12-30 espera saldo azul 7.089,87
+2026-12-30 espera saldo verde 154,63
+2026-12-30 espera saldo cofre 6.500,00
+2026-12-30 espera fatura azulcard 2027-01 129,90
+2026-12-30 espera fatura azulcard 2027-02 129,90
+2026-12-30 espera fatura verdecard 2026-12 1.439,00
+2026-12-30 espera fatura verdecard 2027-01 483,84
+2026-12-30 espera fatura verdecard 2027-02 330,58
+2026-12-30 espera dia 1.811,12
+2026-12-30 espera resta 1.811,12
+2026-12-30 espera amanha 2.414,83
+2026-12-30 espera livre 7.244,50
+2026-12-30 espera dias 4
+2026-12-30 espera sobra 10.504,94
+2026-12-30 espera depois 35,09
+2026-12-30 espera guardado 6.500,00
+2026-12-30 espera limite azulcard 1.720,60
+2026-12-30 espera limite verdecard 1.746,58
+2026-12-30 espera estado azulcard 2026-11 paga
+2026-12-30 espera estado azulcard 2026-12 paga
+2026-12-30 espera estado azulcard 2027-01 aberta
+2026-12-30 espera estado azulcard 2027-02 futura
+2026-12-30 espera estado verdecard 2026-10 paga
+2026-12-30 espera estado verdecard 2026-11 paga
+2026-12-30 espera estado verdecard 2026-12 fechada
+2026-12-30 espera estado verdecard 2027-01 aberta
+2026-12-30 espera estado verdecard 2027-02 futura
+2026-12-30 espera falta 0,00
+2026-12-30 espera categoria compras 2026-11 460,49
+2026-12-30 espera categoria comer 2026-11 509,69
+2026-12-30 espera categoria transporte 2026-11 131,24
+2026-12-30 espera categoria mercado 2026-11 199,84
+2026-12-30 espera categoria contas 2026-11 472,70
+2026-12-30 espera gastou 2026-11 1.773,96
+2026-12-30 espera entrou 2026-11 3.250,33
+2026-12-30 espera categoria compras 2026-12 660,33
+2026-12-30 espera categoria comer 2026-12 445,15
+2026-12-30 espera categoria mercado 2026-12 289,78
+2026-12-30 espera categoria transporte 2026-12 123,84
+2026-12-30 espera categoria contas 2026-12 467,70
+2026-12-30 espera gastou 2026-12 1.986,80
+2026-12-30 espera entrou 2026-12 5.918,47
+nivela sim
+2026-12-30 espera dia 238,07
+2026-12-30 espera resta 224,13
+2026-12-30 espera amanha 245,07
+nivela nao

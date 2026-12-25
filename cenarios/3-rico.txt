@@ -1,0 +1,417 @@
+# PERSONA 3, "O rico" (pessoa fictícia). 01/11 a 30/12/2026.
+# Quatro cartões com fechamentos e vencimentos bem diferentes, contas fora do livre, 24x e valores de centenas de milhares.
+# Os valores "espera" saíram de um modelo próprio, escrito das regras em português, e não do app.
+
+nivela nao   # a primeira rodada usa a regra simples; os blocos "nivela sim" seguem a seção 9 da EXPERIENCIA
+
+# Contas
+conta corrente uso 184.320,55 2026-11-01 banco=Alfa
+conta private uso 62.450,10 2026-11-01 banco=Beta
+conta caixinha caixinha 35.000,00 2026-11-01 banco=Alfa
+conta carteira dinheiro 3.200,00 2026-11-01
+conta vale uso 1.980,00 2026-11-01 livre=nao
+conta empresa uso 96.000,00 2026-11-01 livre=nao banco=Gama
+conta reserva reserva 300.000,00 2026-11-01 banco=Alfa
+conta cdb guardado 1.250.000,00 2026-11-01 banco=Beta
+conta acoes guardado 842.315,77 2026-11-01 banco=Beta
+
+# Cartões: fecha no último dia; vence antes de fechar; vence dia 31; pago por conta fora do livre
+cartao black fecha=31 vence=10 paga=corrente limite=250.000,00 banco=Alfa
+cartao infinite fecha=25 vence=5 paga=private limite=180.000,00 banco=Beta
+cartao platinum fecha=3 vence=31 paga=corrente limite=400.000,00 banco=Alfa
+cartao corporativo fecha=15 vence=22 paga=empresa limite=500.000,00 banco=Gama
+
+categoria mercado orcado=6.000,00
+categoria restaurante orcado=8.000,00
+categoria viagem orcado=50.000,00
+categoria casa
+categoria carro
+categoria compras orcado=30.000,00
+categoria escola
+categoria saude
+categoria contas
+categoria prolabore tipo=entrada
+categoria aluguel tipo=entrada
+categoria investimentos tipo=entrada
+
+# O que entra e sai sempre
+previsto pro-labore entra 85.000,00 2026-11-05 cada=mes conta=corrente cat=prolabore
+previsto aluguel-sala entra 12.500,00 2026-11-10 cada=mes conta=private cat=aluguel
+previsto bonus-anual entra 200.000,00 2026-12-20 cada=ano conta=corrente cat=prolabore
+previsto dividendos entra 40.000,00 2026-12-15 conta=private certo=nao cat=investimentos
+previsto mensalidade sai 9.999,99 2026-11-08 cada=mes conta=corrente cat=escola
+previsto condominio sai 6.870,45 2026-11-10 cada=mes conta=corrente cat=casa
+previsto financiamento sai 22.222,22 2026-11-20 cada=mes conta=corrente cat=casa ate=2030-11-20
+previsto diarista sai 1.850,00 2026-11-06 cada=semana conta=private cat=casa
+previsto iptu sai 28.000,00 2026-12-18 conta=corrente cat=contas
+previsto seguro sai 1.234,56 2026-11-12 cada=mes cartao=black cat=carro
+previsto investir guarda 30.000,00 2026-11-06 cada=mes conta=corrente para=cdb
+
+# Faturas que já existiam, uma delas atrasada, e um parcelamento antigo em 24x (faltam 18)
+2026-11-01 jatinha black 41.230,77 fatura=2026-10
+2026-11-01 jatinha black 23.480,15 fatura=2026-11
+2026-11-01 jatinha infinite 18.902,33 fatura=2026-10
+2026-11-01 jatinha infinite 7.310,08 fatura=2026-11
+2026-11-01 jatinha platinum 66.540,90 fatura=2026-11
+2026-11-01 jatinha corporativo 5.000,01 fatura=2026-10
+2026-11-01 jatinha corporativo 12.345,67 fatura=2026-11
+2026-11-01 gasta platinum 179.999,98 x=24 de=7 fatura=2026-12 fora=sim cat=casa nome="Reforma"
+
+# Dia 1: confere o cadastro antes de qualquer gasto
+2026-11-01 espera saldo corrente 184.320,55
+2026-11-01 espera estado corporativo 2026-10 atrasada
+2026-11-01 espera estado black 2026-10 fechada
+2026-11-01 espera estado black 2026-11 aberta
+2026-11-01 espera estado platinum 2026-12 futura
+2026-11-01 espera fatura platinum 2026-12 10.000,15
+2026-11-01 espera fatura platinum 2027-01 9.999,99
+2026-11-01 espera limite black 185.289,08
+2026-11-01 espera limite platinum 153.459,12
+2026-11-01 espera limite corporativo 482.654,32
+2026-11-01 espera guardado 2.392.315,77
+2026-11-01 espera dias 4
+2026-11-01 espera livre 177.453,99
+2026-11-01 espera dia 44.363,49
+2026-11-01 espera sobra 196.058,76
+2026-11-01 espera depois 0,00
+2026-11-01 espera falta 0,00
+nivela sim
+2026-11-01 espera dia 5.219,23
+2026-11-01 espera resta 5.219,23
+2026-11-01 espera amanha 5.377,39
+2026-11-01 mostra
+nivela nao
+
+2026-11-01 gasta black 1.287,43 cat=restaurante nome="Almoço de domingo"
+2026-11-01 gasta carteira 6,97 cat=restaurante nome="Café"
+2026-11-02 gasta platinum 3.999,99 cat=compras nome="Relógio pequeno"
+2026-11-02 gasta corrente 18,50 cat=carro nome="Estacionamento"
+2026-11-03 gasta platinum 148.750,00 x=24 cat=casa nome="Móveis planejados"
+2026-11-03 paga corporativo 2026-10 valor=5.000,01 com=empresa
+2026-11-03 espera estado corporativo 2026-10 paga
+2026-11-03 espera estado platinum 2026-11 fechada
+2026-11-03 espera fatura platinum 2026-11 70.540,89
+2026-11-03 espera fatura platinum 2026-12 16.198,22
+2026-11-04 gasta infinite 100.000,00 x=7 cat=viagem nome="Pacote Ásia"
+2026-11-04 gasta vale 87,35 cat=restaurante nome="Almoço no vale"
+2026-11-05 aconteceu pro-labore
+2026-11-05 paga infinite 2026-10 valor=10.000,00
+2026-11-05 espera fatura infinite 2026-10 8.902,33
+2026-11-05 espera estado infinite 2026-10 fechada
+2026-11-06 espera estado infinite 2026-10 atrasada
+2026-11-06 paga infinite 2026-10 valor=8.902,33 com=corrente
+2026-11-06 aconteceu diarista
+2026-11-06 aconteceu investir
+2026-11-07 gasta corrente 1.432,18 cat=mercado nome="Mercado do mês"
+2026-11-08 aconteceu mensalidade
+2026-11-09 move cdb private 50.000,00
+2026-11-09 paga black 2026-10 valor=41.230,77
+2026-11-10 aconteceu aluguel-sala
+2026-11-10 aconteceu condominio valor=7.015,88
+2026-11-11 gasta corporativo 37.412,09 x=10 cat=viagem nome="Passagens executivas"
+2026-11-12 aconteceu seguro
+
+# Conferência 1: 12/11, dia com um débito e um crédito
+2026-11-12 gasta corrente 333,33 cat=saude nome="Farmácia"
+2026-11-12 gasta black 12.999,90 x=12 cat=compras nome="Notebook"
+2026-11-12 espera saldo corrente 170.387,57
+2026-11-12 espera saldo private 113.100,10
+2026-11-12 espera saldo empresa 90.999,99
+2026-11-12 espera saldo carteira 3.193,03
+2026-11-12 espera fatura black 2026-10 0,00
+2026-11-12 espera estado black 2026-10 paga
+2026-11-12 espera fatura black 2026-11 27.085,52
+2026-11-12 espera fatura black 2026-12 1.083,32
+2026-11-12 espera fatura infinite 2026-11 21.595,82
+2026-11-12 espera fatura infinite 2027-05 14.285,71
+2026-11-12 espera fatura platinum 2026-12 16.198,22
+2026-11-12 espera fatura platinum 2028-10 6.197,91
+2026-11-12 espera fatura platinum 2028-11 6.197,91
+2026-11-12 espera fatura corporativo 2026-11 16.086,96
+2026-11-12 espera limite black 210.997,96
+2026-11-12 espera limite infinite 72.689,92
+2026-11-12 espera limite platinum 709,13
+2026-11-12 espera limite corporativo 450.242,24
+2026-11-12 espera livre 191.765,81
+2026-11-12 espera dia 8.399,24
+2026-11-12 espera resta 6.982,53
+2026-11-12 espera amanha 8.716,62
+2026-11-12 espera sobra 351.495,37
+2026-11-12 espera depois 0,00
+2026-11-12 espera guardado 2.372.315,77
+2026-11-12 espera gastou 2026-11 62.574,81
+nivela sim
+2026-11-12 espera dia 5.083,75
+2026-11-12 espera resta 3.667,04
+2026-11-12 espera amanha 5.182,85
+2026-11-12 mostra
+nivela nao
+
+2026-11-13 aconteceu diarista
+2026-11-13 gasta private 2.750,00 cat=saude nome="Consulta"
+2026-11-14 gasta infinite 4.318,77 cat=restaurante nome="Jantar com sócios"
+2026-11-15 gasta corporativo 8.765,43 cat=viagem nome="Hotel"
+2026-11-15 espera estado corporativo 2026-11 fechada
+2026-11-15 espera fatura corporativo 2026-12 12.506,63
+2026-11-16 gasta black 215.000,00 x=24 cat=compras nome="Obra de arte"
+2026-11-17 gasta corrente 0,99 cat=contas nome="Tarifa Pix"
+2026-11-17 espera limite black -4.002,04
+2026-11-18 devolvem black 215.000,00 cat=compras nome="Estorno da obra de arte"
+2026-11-18 espera limite black 210.997,96
+2026-11-18 espera fatura black 2026-11 0,00
+2026-11-18 espera fatura black 2027-01 0,00
+2026-11-18 espera categoria compras 2026-11 -200.958,22
+2026-11-19 gasta private 412,60 cat=mercado nome="Feira"
+2026-11-20 aconteceu financiamento
+2026-11-20 aconteceu diarista
+2026-11-21 recebe private 15.000,00 cat=investimentos nome="Venda de uma moto"
+2026-11-22 paga corporativo 2026-11 valor=16.186,96
+2026-11-22 espera fatura corporativo 2026-12 12.406,63
+2026-11-23 move corrente acoes 25.000,00
+2026-11-24 gasta infinite 9.870,01 x=3 cat=saude nome="Dentista"
+2026-11-24 gasta infinite 1.111,11 empurra=1 cat=compras nome="Lançada pelo banco depois"
+2026-11-25 gasta infinite 59,90 cat=contas nome="Streaming"
+
+# Conferência 2: 25/11, dia em que o infinite fecha
+2026-11-25 espera estado infinite 2026-11 fechada
+2026-11-25 espera estado infinite 2026-12 aberta
+2026-11-25 espera fatura infinite 2026-11 29.204,60
+2026-11-25 espera fatura infinite 2026-12 18.746,72
+2026-11-25 espera fatura infinite 2027-01 17.575,71
+2026-11-25 espera fatura black 2026-11 0,00
+2026-11-25 espera saldo corrente 123.164,36
+2026-11-25 espera saldo private 121.237,50
+2026-11-25 espera saldo empresa 74.813,03
+2026-11-25 espera limite infinite 57.330,13
+2026-11-25 espera livre 198.078,96
+2026-11-25 espera dia 19.807,89
+2026-11-25 espera resta 19.807,89
+2026-11-25 espera amanha 22.008,77
+2026-11-25 espera sobra 422.211,80
+2026-11-25 espera depois 0,00
+2026-11-25 espera falta 0,00
+2026-11-25 espera guardado 2.397.315,77
+nivela sim
+2026-11-25 espera dia 7.923,15
+2026-11-25 espera resta 7.863,25
+2026-11-25 espera amanha 8.253,29
+2026-11-25 mostra
+nivela nao
+
+2026-11-26 gasta corrente 189.000,00 fora=sim cat=carro nome="Entrada do carro"
+2026-11-26 espera saldo corrente -65.835,64
+2026-11-26 espera dia 1.008,77
+2026-11-26 espera falta 0,00
+nivela sim
+2026-11-26 espera dia 378,29
+2026-11-26 espera resta 378,29
+2026-11-26 espera amanha 394,73
+2026-11-26 mostra
+nivela nao
+2026-11-26 move reserva corrente 150.000,00
+2026-11-26 espera dia 17.675,44
+2026-11-26 espera resta 17.675,44
+2026-11-27 aconteceu diarista
+2026-11-27 gasta black 7.654,32 cat=compras nome="Black Friday"
+2026-11-28 gasta platinum 22.480,00 x=6 cat=compras nome="Televisão"
+2026-11-29 gasta carteira 250,00 cat=restaurante nome="Feirinha"
+2026-11-30 paga platinum 2026-11 valor=70.540,89
+2026-11-30 gasta black 500,05 cat=restaurante nome="Jantar do dia 30"
+
+# Conferência 3: 30/11. O black fecha dia 31, mas novembro tem 30; o platinum vence dia 31 (aqui, 30)
+2026-11-30 espera estado black 2026-11 paga
+2026-11-30 espera estado black 2026-12 aberta
+2026-11-30 espera fatura black 2026-11 0,00
+2026-11-30 espera fatura black 2026-12 0,00
+2026-11-30 espera fatura black 2027-01 0,00
+2026-11-30 espera estado platinum 2026-11 paga
+2026-11-30 espera fatura platinum 2026-12 19.944,92
+2026-11-30 espera saldo corrente 13.623,47
+2026-11-30 espera livre 158.828,96
+2026-11-30 espera dia 31.765,79
+2026-11-30 espera resta 31.765,79
+2026-11-30 espera amanha 39.707,24
+# O seguro de 1.234,56 previsto no black é coberto pelo crédito do estorno.
+2026-11-30 espera sobra 342.994,66
+2026-11-30 espera depois 0,00
+2026-11-30 espera gastou 2026-11 106.165,32
+2026-11-30 espera entrou 2026-11 112.500,00
+2026-11-30 espera guardou 2026-11 -145.000,00
+2026-11-30 espera categoria viagem 2026-11 26.792,46
+2026-11-30 espera limite black 202.843,59
+2026-11-30 espera limite platinum 48.770,02
+nivela sim
+2026-11-30 espera dia 7.941,44
+2026-11-30 espera resta 7.941,44
+2026-11-30 espera amanha 8.359,41
+2026-11-30 mostra
+nivela nao
+
+# O banco, na verdade, cancelou as 24 parcelas. No app só resta excluir a compra e o estorno.
+2026-12-01 exclui "Estorno da obra de arte"
+2026-12-01 exclui "Obra de arte"
+2026-12-01 espera fatura black 2026-11 34.739,84
+2026-12-01 espera limite black 202.843,59
+2026-12-01 paga infinite 2026-12 valor=5.000,00 com=corrente
+2026-12-01 espera fatura infinite 2026-12 13.746,72
+2026-12-02 gasta corrente 2.345,67 cat=mercado nome="Mercado grande"
+2026-12-02 gasta platinum 64,30 cat=carro nome="Pedágio"
+2026-12-03 gasta platinum 310,10 cat=carro nome="Combustível"
+2026-12-03 espera estado platinum 2026-12 fechada
+2026-12-03 espera fatura platinum 2026-12 20.009,22
+2026-12-03 espera fatura platinum 2027-01 20.254,66
+muda pro-labore 2026-12-05 valor=90.000,00 data=2026-12-07
+2026-12-04 aconteceu diarista
+2026-12-05 paga infinite 2026-11 valor=29.204,60
+2026-12-06 espera dias 1
+2026-12-06 espera dia 102.553,73
+nivela sim
+2026-12-06 espera dia 8.666,66
+2026-12-06 espera resta 8.666,66
+2026-12-06 espera amanha 4.333,33
+nivela nao
+2026-12-06 aconteceu investir
+2026-12-07 aconteceu pro-labore
+2026-12-08 aconteceu mensalidade valor=10.499,99
+2026-12-09 gasta corrente 45,90 cat=restaurante nome="Lanche"
+2026-12-09 gasta corrente 45,90 cat=restaurante nome="Lanche em dobro"
+2026-12-09 exclui "Lanche em dobro"
+2026-12-10 aconteceu condominio
+2026-12-10 recebe private 12.500,00 cat=aluguel nome="Pix do inquilino" sim=previsto
+
+# Conferência 4: 11/12, com a fatura do black vencida ontem e esquecida
+2026-12-11 espera estado black 2026-11 atrasada
+2026-12-11 espera fatura black 2026-11 34.739,84
+2026-12-11 espera fatura infinite 2026-12 13.746,72
+2026-12-11 espera fatura infinite 2026-11 0,00
+2026-12-11 espera fatura platinum 2026-12 20.009,22
+2026-12-11 espera saldo corrente 48.861,46
+2026-12-11 espera saldo private 100.832,90
+2026-12-11 espera livre 259.454,14
+2026-12-11 espera dia 10.378,16
+2026-12-11 espera resta 10.378,16
+2026-12-11 espera sobra 259.454,14
+2026-12-11 espera depois 0,00
+2026-12-11 espera falta 0,00
+2026-12-11 espera guardado 2.277.315,77
+nivela sim
+2026-12-11 espera dia 4.633,10
+2026-12-11 espera resta 4.633,10
+2026-12-11 espera amanha 4.717,34
+2026-12-11 mostra
+nivela nao
+2026-12-11 aconteceu diarista
+2026-12-11 paga black 2026-11 valor=1.000,00 com=private
+2026-12-11 espera fatura black 2026-11 33.739,84
+2026-12-11 espera estado black 2026-11 atrasada
+2026-12-12 aconteceu seguro
+2026-12-12 gasta black 3.333,33 x=9 cat=compras nome="Cadeira"
+2026-12-13 gasta corporativo 250.000,00 x=24 cat=viagem nome="Evento da empresa"
+2026-12-14 devolvem private 1.750,25 cat=restaurante nome="Sócio pagou a parte dele"
+2026-12-14 espera gastou 2026-12 76.452,70
+2026-12-14 espera dia 11.856,09
+2026-12-14 espera resta 11.856,09
+2026-12-15 gasta private 620,00 cat=saude nome="Exames"
+2026-12-16 confere black 10.000,00 fatura=2026-12
+2026-12-16 espera fatura black 2026-12 10.000,00
+2026-12-17 confere private 70.000,00
+2026-12-17 espera saldo private 70.000,00
+2026-12-17 move corrente carteira 4.000,00
+2026-12-18 aconteceu iptu valor=27.160,00
+2026-12-18 aconteceu diarista
+2026-12-18 gasta platinum 87.654,32 x=12 cat=viagem nome="Réveillon"
+2026-12-18 gasta corrente 1.999,99 cat=compras nome="Presentes"
+
+# Conferência 5: 18/12, véspera do bônus anual
+2026-12-18 espera saldo corrente 15.701,47
+2026-12-18 espera saldo private 68.150,00
+2026-12-18 espera saldo carteira 6.943,03
+2026-12-18 espera saldo empresa 74.813,03
+2026-12-18 espera estado corporativo 2026-12 fechada
+2026-12-18 espera fatura corporativo 2026-12 22.823,45
+2026-12-18 espera fatura corporativo 2027-01 14.157,86
+2026-12-18 espera fatura black 2026-12 10.000,00
+2026-12-18 espera fatura infinite 2026-12 13.746,72
+2026-12-18 espera fatura platinum 2026-12 20.009,22
+2026-12-18 espera fatura platinum 2027-01 27.559,26
+2026-12-18 espera limite black 192.464,00
+2026-12-18 espera limite infinite 91.534,73
+2026-12-18 espera limite platinum -39.258,70
+2026-12-18 espera limite corporativo 207.663,77
+2026-12-18 espera dias 18
+2026-12-18 espera livre 215.824,58
+2026-12-18 espera dia 12.507,17
+2026-12-18 espera resta 3.202,58
+2026-12-18 espera amanha 12.695,56
+2026-12-18 espera sobra 215.824,58
+2026-12-18 espera depois 0,00
+2026-12-18 espera falta 0,00
+2026-12-18 espera guardado 2.277.315,77
+2026-12-18 espera gastou 2026-12 115.387,29
+nivela sim
+2026-12-18 espera dia 4.594,47
+2026-12-18 espera resta -4.710,12
+2026-12-18 espera amanha 4.496,34
+2026-12-18 mostra
+nivela nao
+
+2026-12-20 aconteceu bonus-anual valor=212.345,67
+2026-12-20 aconteceu financiamento
+2026-12-20 paga black 2026-11 valor=33.739,84
+2026-12-21 move corrente cdb 100.000,00
+2026-12-22 gasta empresa 22.823,45 sim=fatura nome="Débito do cartão da empresa"
+2026-12-22 espera estado corporativo 2026-12 paga
+2026-12-22 espera saldo empresa 51.989,58
+2026-12-23 gasta corrente 4.812,44 cat=mercado nome="Ceia"
+2026-12-24 gasta carteira 800,00 cat=compras nome="Presente em dinheiro"
+2026-12-25 gasta infinite 2.222,22 cat=restaurante nome="Almoço de Natal"
+2026-12-25 aconteceu diarista
+2026-12-26 paga platinum 2027-01 valor=10.000,00 com=cdb
+2026-12-27 paga infinite 2026-12 valor=13.746,72 data=2027-01-04
+2026-12-28 gasta black 18.181,81 x=11 cat=viagem nome="Passeio de barco"
+2026-12-29 devolvem infinite 999,99 cat=saude nome="Estorno do dentista"
+2026-12-30 paga platinum 2026-12 valor=22.009,22
+2026-12-30 gasta corrente 77,70 cat=restaurante nome="Padaria"
+
+# Conferência 6: 30/12, fim
+2026-12-30 espera saldo corrente 45.185,72
+2026-12-30 espera saldo private 66.300,00
+2026-12-30 espera saldo carteira 6.143,03
+2026-12-30 espera saldo cdb 1.350.000,00
+2026-12-30 espera saldo acoes 867.315,77
+2026-12-30 espera estado black 2026-11 paga
+2026-12-30 espera estado black 2026-12 aberta
+2026-12-30 espera estado infinite 2026-12 paga
+2026-12-30 espera estado infinite 2027-01 aberta
+2026-12-30 espera estado platinum 2026-12 paga
+2026-12-30 espera estado corporativo 2026-12 paga
+2026-12-30 espera estado corporativo 2027-02 futura
+2026-12-30 espera fatura black 2026-12 11.652,91
+2026-12-30 espera fatura black 2027-01 3.106,58
+2026-12-30 espera fatura infinite 2027-01 18.797,94
+2026-12-30 espera fatura platinum 2027-01 15.559,26
+2026-12-30 espera fatura platinum 2027-02 27.249,08
+2026-12-30 espera fatura corporativo 2027-01 14.157,86
+2026-12-30 espera limite black 208.022,03
+2026-12-30 espera limite infinite 104.059,22
+2026-12-30 espera limite platinum -7.249,48
+2026-12-30 espera limite corporativo 230.487,22
+2026-12-30 espera dias 6
+2026-12-30 espera livre 130.827,20
+2026-12-30 espera dia 21.817,48
+2026-12-30 espera resta 21.739,78
+2026-12-30 espera sobra 195.179,26
+2026-12-30 espera depois 0,00
+2026-12-30 espera falta 0,00
+2026-12-30 espera guardado 2.367.315,77
+2026-12-30 espera gastou 2026-12 148.024,79
+2026-12-30 espera entrou 2026-12 314.845,67
+2026-12-30 espera guardou 2026-12 130.000,00
+2026-12-30 espera categoria viagem 2026-12 37.401,24
+2026-12-30 espera categoria compras 2026-12 8.000,34
+nivela sim
+2026-12-30 espera dia 3.537,97
+2026-12-30 espera resta 3.460,27
+2026-12-30 espera amanha 3.634,08
+2026-12-30 mostra
+nivela nao

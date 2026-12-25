@@ -1,0 +1,355 @@
+# Caio: duas entradas, paga no débito e separa primeiro o que quer guardar.
+# Pessoa inventada. Gerado por cenarios/calculo/plano.py a partir da regra escrita; não editar à mão.
+
+organiza sim
+conta conta uso 900,00 2026-12-14
+conta reserva reserva 0,00 2026-12-14
+previsto salario entra 2.800,00 2027-01-01 cada=mes conta=conta
+previsto pensao entra 600,00 2026-12-15 cada=mes conta=conta
+previsto aluguel sai 950,00 2027-01-05 cada=mes conta=conta
+previsto escola sai 480,00 2027-01-10 cada=mes conta=conta
+previsto luz sai 160,00 2026-12-20 cada=mes conta=conta
+
+2026-12-14 espera dia 64,28
+2026-12-14 espera folga 1.340,00
+2026-12-14 espera permitido 0,00
+2026-12-14 gasta conta 64,28 nome="Gastos do dia"
+2026-12-14 espera resta 0,00
+2026-12-14 espera saldo conta 835,72
+2026-12-14 espera comprometido 0,00
+2026-12-15 aconteceu pensao
+2026-12-15 gasta conta 64,28 nome="Gastos do dia"
+2026-12-16 gasta conta 64,28 nome="Gastos do dia"
+2026-12-17 gasta conta 64,28 nome="Gastos do dia"
+2026-12-18 gasta conta 64,28 nome="Gastos do dia"
+2026-12-19 gasta conta 64,28 nome="Gastos do dia"
+2026-12-20 aconteceu luz
+2026-12-20 gasta conta 64,28 nome="Gastos do dia"
+2026-12-21 espera dia 64,28
+2026-12-21 espera folga 890,04
+2026-12-21 espera permitido 0,00
+2026-12-21 gasta conta 64,28 nome="Gastos do dia"
+2026-12-21 espera resta 0,00
+2026-12-21 espera saldo conta 825,76
+2026-12-21 espera comprometido 0,00
+2026-12-22 gasta conta 64,28 nome="Gastos do dia"
+2026-12-23 gasta conta 64,28 nome="Gastos do dia"
+2026-12-24 gasta conta 64,28 nome="Gastos do dia"
+2026-12-25 gasta conta 64,28 nome="Gastos do dia"
+2026-12-26 gasta conta 64,28 nome="Gastos do dia"
+2026-12-27 gasta conta 64,28 nome="Gastos do dia"
+previsto guardar guarda 150,00 2027-01-01 cada=mes conta=conta para=reserva
+2026-12-28 espera dia 60,00
+2026-12-28 espera folga 440,08
+2026-12-28 espera permitido 0,00
+2026-12-28 gasta conta 60,00 nome="Gastos do dia"
+2026-12-28 espera resta 0,00
+2026-12-28 espera saldo conta 380,08
+2026-12-28 espera comprometido 0,00
+2026-12-29 gasta conta 60,00 nome="Gastos do dia"
+2026-12-30 gasta conta 60,00 nome="Gastos do dia"
+2026-12-31 espera dia 60,00
+2026-12-31 espera folga 260,08
+2026-12-31 espera permitido 0,00
+2026-12-31 gasta conta 60,00 nome="Gastos do dia"
+2026-12-31 espera resta 0,00
+2026-12-31 espera saldo conta 200,08
+2026-12-31 espera comprometido 0,00
+2027-01-01 aconteceu salario
+2027-01-01 aconteceu guardar
+2027-01-01 gasta conta 59,66 nome="Gastos do dia"
+2027-01-02 gasta conta 59,66 nome="Gastos do dia"
+2027-01-03 gasta conta 59,66 nome="Gastos do dia"
+2027-01-04 espera dia 59,66
+2027-01-04 espera folga 1.681,10
+2027-01-04 espera permitido 0,00
+2027-01-04 gasta conta 59,66 nome="Gastos do dia"
+2027-01-04 espera resta 0,00
+2027-01-04 espera saldo conta 2.611,44
+2027-01-04 espera comprometido 0,00
+2027-01-05 aconteceu aluguel
+2027-01-05 gasta conta 59,66 nome="Gastos do dia"
+2027-01-06 gasta conta 59,66 nome="Gastos do dia"
+2027-01-07 gasta conta 59,66 nome="Gastos do dia"
+2027-01-08 gasta conta 59,66 nome="Gastos do dia"
+2027-01-09 gasta conta 59,66 nome="Gastos do dia"
+2027-01-10 aconteceu escola
+2027-01-10 gasta conta 59,66 nome="Gastos do dia"
+2027-01-11 espera dia 59,66
+2027-01-11 espera folga 1.263,48
+2027-01-11 espera permitido 0,00
+2027-01-11 gasta conta 59,66 nome="Gastos do dia"
+2027-01-11 espera resta 0,00
+2027-01-11 espera saldo conta 763,82
+2027-01-11 espera comprometido 0,00
+2027-01-12 gasta conta 59,66 nome="Gastos do dia"
+2027-01-13 gasta conta 59,66 nome="Gastos do dia"
+2027-01-14 gasta conta 59,66 nome="Gastos do dia"
+2027-01-15 aconteceu pensao
+2027-01-15 gasta conta 59,66 nome="Gastos do dia"
+2027-01-16 gasta conta 59,66 nome="Gastos do dia"
+2027-01-17 gasta conta 59,66 nome="Gastos do dia"
+2027-01-18 espera dia 59,66
+2027-01-18 espera folga 845,86
+2027-01-18 espera permitido 0,00
+2027-01-18 gasta conta 59,66 nome="Gastos do dia"
+2027-01-18 espera resta 0,00
+2027-01-18 espera saldo conta 946,20
+2027-01-18 espera comprometido 0,00
+2027-01-19 gasta conta 59,66 nome="Gastos do dia"
+2027-01-20 aconteceu luz
+2027-01-20 gasta conta 59,66 nome="Gastos do dia"
+2027-01-21 gasta conta 59,66 nome="Gastos do dia"
+2027-01-22 gasta conta 59,66 nome="Gastos do dia"
+2027-01-23 gasta conta 59,66 nome="Gastos do dia"
+2027-01-24 gasta conta 59,66 nome="Gastos do dia"
+2027-01-25 espera dia 59,66
+2027-01-25 espera folga 428,24
+2027-01-25 espera permitido 0,00
+2027-01-25 gasta conta 59,66 nome="Gastos do dia"
+2027-01-25 espera resta 0,00
+2027-01-25 espera saldo conta 368,58
+2027-01-25 espera comprometido 0,00
+2027-01-26 gasta conta 59,66 nome="Gastos do dia"
+2027-01-27 gasta conta 59,66 nome="Gastos do dia"
+2027-01-28 gasta conta 59,66 nome="Gastos do dia"
+2027-01-29 gasta conta 59,66 nome="Gastos do dia"
+2027-01-30 gasta conta 59,66 nome="Gastos do dia"
+2027-01-31 espera dia 59,66
+2027-01-31 espera folga 70,28
+2027-01-31 espera permitido 0,00
+2027-01-31 gasta conta 59,66 nome="Gastos do dia"
+2027-01-31 espera resta 0,00
+2027-01-31 espera saldo conta 10,62
+2027-01-31 espera comprometido 0,00
+2027-01-31 espera guardado 150,00
+2027-02-01 aconteceu salario
+2027-02-01 aconteceu guardar
+2027-02-01 espera dia 56,45
+2027-02-01 espera folga 1.670,62
+2027-02-01 espera permitido 0,00
+2027-02-01 gasta conta 56,45 nome="Gastos do dia"
+2027-02-01 espera resta 0,00
+2027-02-01 espera saldo conta 2.604,17
+2027-02-01 espera comprometido 0,00
+2027-02-02 gasta conta 56,45 nome="Gastos do dia"
+2027-02-03 gasta conta 56,45 nome="Gastos do dia"
+2027-02-04 gasta conta 56,45 nome="Gastos do dia"
+2027-02-05 aconteceu aluguel
+2027-02-05 gasta conta 56,45 nome="Gastos do dia"
+2027-02-06 gasta conta 56,45 nome="Gastos do dia"
+2027-02-07 gasta conta 56,45 nome="Gastos do dia"
+2027-02-08 espera dia 56,45
+2027-02-08 espera folga 1.275,47
+2027-02-08 espera permitido 0,00
+2027-02-08 gasta conta 56,45 nome="Gastos do dia"
+2027-02-08 espera resta 0,00
+2027-02-08 espera saldo conta 1.259,02
+2027-02-08 espera comprometido 0,00
+2027-02-09 gasta conta 56,45 nome="Gastos do dia"
+2027-02-10 aconteceu escola
+2027-02-10 gasta conta 56,45 nome="Gastos do dia"
+2027-02-11 gasta conta 56,45 nome="Gastos do dia"
+2027-02-12 gasta conta 56,45 nome="Gastos do dia"
+2027-02-13 gasta conta 56,45 nome="Gastos do dia"
+2027-02-14 gasta conta 56,45 nome="Gastos do dia"
+2027-02-15 aconteceu pensao
+2027-02-15 espera dia 56,45
+2027-02-15 espera folga 880,32
+2027-02-15 espera permitido 0,00
+2027-02-15 gasta conta 56,45 nome="Gastos do dia"
+2027-02-15 espera resta 0,00
+2027-02-15 espera saldo conta 983,87
+2027-02-15 espera comprometido 0,00
+2027-02-16 gasta conta 56,45 nome="Gastos do dia"
+2027-02-17 gasta conta 56,45 nome="Gastos do dia"
+2027-02-18 gasta conta 56,45 nome="Gastos do dia"
+2027-02-19 gasta conta 56,45 nome="Gastos do dia"
+previsto viagem guarda 100,00 2027-03-01 cada=mes conta=conta para=reserva
+2027-02-20 aconteceu luz
+2027-02-20 espera dia 53,95
+2027-02-20 espera folga 598,07
+2027-02-20 espera permitido 0,00
+2027-02-20 gasta conta 53,95 nome="Gastos do dia"
+2027-02-20 espera resta 0,00
+2027-02-20 espera saldo conta 544,12
+2027-02-20 espera comprometido 0,00
+2027-02-21 gasta conta 53,95 nome="Gastos do dia"
+2027-02-22 espera dia 53,95
+2027-02-22 espera folga 490,17
+2027-02-22 espera permitido 0,00
+2027-02-22 gasta conta 53,95 nome="Gastos do dia"
+2027-02-22 espera resta 0,00
+2027-02-22 espera saldo conta 436,22
+2027-02-22 espera comprometido 0,00
+2027-02-23 gasta conta 53,95 nome="Gastos do dia"
+2027-02-24 gasta conta 53,95 nome="Gastos do dia"
+2027-02-25 gasta conta 53,95 nome="Gastos do dia"
+2027-02-26 gasta conta 53,95 nome="Gastos do dia"
+2027-02-27 gasta conta 53,95 nome="Gastos do dia"
+2027-02-28 espera dia 53,95
+2027-02-28 espera folga 166,47
+2027-02-28 espera permitido 0,00
+2027-02-28 gasta conta 53,95 nome="Gastos do dia"
+2027-02-28 espera resta 0,00
+2027-02-28 espera saldo conta 112,52
+2027-02-28 espera comprometido 0,00
+2027-02-28 espera guardado 300,00
+2027-03-01 aconteceu salario
+2027-03-01 aconteceu guardar
+2027-03-01 aconteceu viagem
+2027-03-01 espera dia 52,99
+2027-03-01 espera folga 1.672,52
+2027-03-01 espera permitido 0,00
+2027-03-01 gasta conta 52,99 nome="Gastos do dia"
+2027-03-01 espera resta 0,00
+2027-03-01 espera saldo conta 2.609,53
+2027-03-01 espera comprometido 0,00
+2027-03-02 gasta conta 52,99 nome="Gastos do dia"
+2027-03-03 gasta conta 52,99 nome="Gastos do dia"
+2027-03-04 gasta conta 52,99 nome="Gastos do dia"
+2027-03-05 aconteceu aluguel
+2027-03-05 gasta conta 52,99 nome="Gastos do dia"
+2027-03-06 gasta conta 52,99 nome="Gastos do dia"
+2027-03-07 gasta conta 52,99 nome="Gastos do dia"
+2027-03-08 espera dia 52,99
+2027-03-08 espera folga 1.301,59
+2027-03-08 espera permitido 0,00
+2027-03-08 gasta conta 52,99 nome="Gastos do dia"
+2027-03-08 espera resta 0,00
+2027-03-08 espera saldo conta 1.288,60
+2027-03-08 espera comprometido 0,00
+2027-03-09 gasta conta 52,99 nome="Gastos do dia"
+2027-03-10 aconteceu escola
+2027-03-10 gasta conta 52,99 nome="Gastos do dia"
+2027-03-11 gasta conta 52,99 nome="Gastos do dia"
+2027-03-12 gasta conta 52,99 nome="Gastos do dia"
+2027-03-13 gasta conta 52,99 nome="Gastos do dia"
+2027-03-14 gasta conta 52,99 nome="Gastos do dia"
+2027-03-15 aconteceu pensao
+2027-03-15 espera dia 52,99
+2027-03-15 espera folga 930,66
+2027-03-15 espera permitido 0,00
+2027-03-15 gasta conta 52,99 nome="Gastos do dia"
+2027-03-15 espera resta 0,00
+2027-03-15 espera saldo conta 1.037,67
+2027-03-15 espera comprometido 0,00
+2027-03-16 gasta conta 52,99 nome="Gastos do dia"
+2027-03-17 gasta conta 52,99 nome="Gastos do dia"
+2027-03-18 gasta conta 52,99 nome="Gastos do dia"
+2027-03-19 gasta conta 52,99 nome="Gastos do dia"
+2027-03-20 aconteceu luz
+2027-03-20 gasta conta 52,99 nome="Gastos do dia"
+2027-03-21 gasta conta 52,99 nome="Gastos do dia"
+2027-03-22 espera dia 52,99
+2027-03-22 espera folga 559,73
+2027-03-22 espera permitido 0,00
+2027-03-22 gasta conta 52,99 nome="Gastos do dia"
+2027-03-22 espera resta 0,00
+2027-03-22 espera saldo conta 506,74
+2027-03-22 espera comprometido 0,00
+2027-03-23 gasta conta 52,99 nome="Gastos do dia"
+2027-03-24 gasta conta 52,99 nome="Gastos do dia"
+2027-03-25 gasta conta 52,99 nome="Gastos do dia"
+2027-03-26 gasta conta 52,99 nome="Gastos do dia"
+2027-03-27 gasta conta 52,99 nome="Gastos do dia"
+2027-03-28 gasta conta 52,99 nome="Gastos do dia"
+2027-03-29 espera dia 52,99
+2027-03-29 espera folga 188,80
+2027-03-29 espera permitido 0,00
+2027-03-29 gasta conta 52,99 nome="Gastos do dia"
+2027-03-29 espera resta 0,00
+2027-03-29 espera saldo conta 135,81
+2027-03-29 espera comprometido 0,00
+2027-03-30 gasta conta 52,99 nome="Gastos do dia"
+2027-03-31 espera dia 52,99
+2027-03-31 espera folga 82,82
+2027-03-31 espera permitido 0,00
+2027-03-31 gasta conta 52,99 nome="Gastos do dia"
+2027-03-31 espera resta 0,00
+2027-03-31 espera saldo conta 29,83
+2027-03-31 espera comprometido 0,00
+2027-03-31 espera guardado 550,00
+2027-04-01 aconteceu salario
+2027-04-01 aconteceu guardar
+2027-04-01 aconteceu viagem
+2027-04-01 gasta conta 51,63 nome="Gastos do dia"
+2027-04-02 gasta conta 51,63 nome="Gastos do dia"
+2027-04-03 gasta conta 51,63 nome="Gastos do dia"
+2027-04-04 gasta conta 51,63 nome="Gastos do dia"
+2027-04-05 aconteceu aluguel
+2027-04-05 espera dia 51,63
+2027-04-05 espera folga 1.383,31
+2027-04-05 espera permitido 0,00
+2027-04-05 gasta conta 51,63 nome="Gastos do dia"
+2027-04-05 espera resta 0,00
+2027-04-05 espera saldo conta 1.371,68
+2027-04-05 espera comprometido 0,00
+2027-04-06 gasta conta 51,63 nome="Gastos do dia"
+2027-04-07 gasta conta 51,63 nome="Gastos do dia"
+2027-04-08 gasta conta 51,63 nome="Gastos do dia"
+2027-04-09 gasta conta 51,63 nome="Gastos do dia"
+2027-04-10 aconteceu escola
+2027-04-10 gasta conta 51,63 nome="Gastos do dia"
+2027-04-11 gasta conta 51,63 nome="Gastos do dia"
+2027-04-12 espera dia 51,63
+2027-04-12 espera folga 1.021,90
+2027-04-12 espera permitido 0,00
+2027-04-12 gasta conta 51,63 nome="Gastos do dia"
+2027-04-12 espera resta 0,00
+2027-04-12 espera saldo conta 530,27
+2027-04-12 espera comprometido 0,00
+2027-04-13 gasta conta 51,63 nome="Gastos do dia"
+2027-04-14 gasta conta 51,63 nome="Gastos do dia"
+2027-04-15 aconteceu pensao
+2027-04-15 gasta conta 51,63 nome="Gastos do dia"
+2027-04-16 gasta conta 51,63 nome="Gastos do dia"
+2027-04-17 gasta conta 51,63 nome="Gastos do dia"
+2027-04-18 gasta conta 51,63 nome="Gastos do dia"
+2027-04-19 espera dia 51,63
+2027-04-19 espera folga 660,49
+2027-04-19 espera permitido 0,00
+2027-04-19 gasta conta 51,63 nome="Gastos do dia"
+2027-04-19 espera resta 0,00
+2027-04-19 espera saldo conta 768,86
+2027-04-19 espera comprometido 0,00
+2027-04-20 aconteceu luz
+2027-04-20 gasta conta 51,63 nome="Gastos do dia"
+2027-04-21 gasta conta 51,63 nome="Gastos do dia"
+2027-04-22 gasta conta 51,64 nome="Gastos do dia"
+2027-04-23 gasta conta 51,64 nome="Gastos do dia"
+2027-04-24 gasta conta 51,64 nome="Gastos do dia"
+2027-04-25 gasta conta 51,64 nome="Gastos do dia"
+2027-04-26 espera dia 51,64
+2027-04-26 espera folga 299,04
+2027-04-26 espera permitido 0,00
+2027-04-26 gasta conta 51,64 nome="Gastos do dia"
+2027-04-26 espera resta 0,00
+2027-04-26 espera saldo conta 247,40
+2027-04-26 espera comprometido 0,00
+2027-04-27 gasta conta 51,64 nome="Gastos do dia"
+2027-04-28 gasta conta 51,64 nome="Gastos do dia"
+2027-04-29 gasta conta 51,64 nome="Gastos do dia"
+2027-04-30 espera dia 51,64
+2027-04-30 espera folga 92,48
+2027-04-30 espera permitido 0,00
+2027-04-30 gasta conta 51,64 nome="Gastos do dia"
+2027-04-30 espera resta 0,00
+2027-04-30 espera saldo conta 40,84
+2027-04-30 espera comprometido 0,00
+2027-04-30 espera guardado 800,00
+2027-05-01 aconteceu salario
+2027-05-01 aconteceu guardar
+2027-05-01 aconteceu viagem
+2027-05-01 gasta conta 51,64 nome="Gastos do dia"
+2027-05-02 gasta conta 51,64 nome="Gastos do dia"
+2027-05-03 espera dia 51,64
+2027-05-03 espera folga 1.497,56
+2027-05-03 espera permitido 0,00
+2027-05-03 gasta conta 51,64 nome="Gastos do dia"
+2027-05-03 espera resta 0,00
+2027-05-03 espera saldo conta 2.435,92
+2027-05-03 espera comprometido 0,00
+2027-05-04 gasta conta 51,64 nome="Gastos do dia"
+2027-05-05 aconteceu aluguel
+2027-05-05 gasta conta 51,64 nome="Gastos do dia"

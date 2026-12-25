@@ -1,0 +1,2 @@
+{"name":"Cash Mode","short_name":"Cash Mode","description":"Quanto dá para gastar hoje. Grátis, sem conta, e os dados ficam só no seu celular.","lang":"pt-BR","id":"./","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0d0d0d","theme_color":"#0d0d0d",
+"icons":[{"src":"icones/192.png","sizes":"192x192","type":"image/png"},{"src":"icones/512.png","sizes":"512x512","type":"image/png"},{"src":"icones/512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

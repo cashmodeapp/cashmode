@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Cash Mode</string>
+    <color name="window_background">#FFFFFF</color>
+    <color name="ink">#0D0D0D</color>
+</resources>

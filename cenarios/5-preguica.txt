@@ -1,0 +1,883 @@
+nivela nao   # a primeira rodada foi calculada com a regra simples
+# Persona 5 (fictícia): tem preguiça de anotar. Lança em lote, mexe na caixinha, usa quatro cartões, erra e corrige.
+# Os valores de "espera" saíram de uma conta independente, em Python, feita a partir das regras em português.
+
+conta corrente uso 1.284,63 2026-11-01 banco="Banco Azul"
+conta caixinha caixinha 640,00 2026-11-01 banco="Banco Roxo"
+conta carteira dinheiro 45,00 2026-11-01
+conta vale uso 520,00 2026-11-01 livre=nao
+conta reserva reserva 1.850,00 2026-11-01 banco="Banco Azul"
+
+# azul e verde vencem no mesmo mês em que fecham; roxo e preto, no seguinte. O preto é pago pela caixinha.
+cartao azul fecha=3 vence=10 paga=corrente limite=3.500,00 banco="Banco Azul" desde=2026-11-01
+cartao roxo fecha=25 vence=2 paga=corrente limite=2.800,00 banco="Banco Roxo" desde=2026-11-01
+cartao verde fecha=15 vence=22 paga=corrente limite=1.500,00 desde=2026-11-01
+cartao preto fecha=28 vence=7 paga=caixinha limite=900,00 desde=2026-11-01
+
+categoria padaria orcado=80,00
+categoria doce orcado=20,00
+categoria delivery orcado=250,00
+categoria transporte orcado=180,00
+categoria mercado orcado=600,00
+categoria lazer orcado=150,00
+categoria compras
+categoria casa orcado=1.100,00
+categoria contas orcado=350,00
+categoria saude
+categoria salario tipo=entrada
+categoria extra tipo=entrada
+
+previsto contracheque entra 3.480,00 2026-11-05 cada=mes conta=corrente cat=salario
+previsto decimo entra 1.740,00 2026-12-18 conta=corrente cat=salario
+previsto bico entra 350,00 2026-11-20 conta=corrente cat=extra certo=nao
+previsto aluguel sai 950,00 2026-11-08 cada=mes conta=corrente cat=casa
+previsto internet sai 99,90 2026-11-12 cada=mes conta=corrente cat=contas
+previsto luz sai 142,30 2026-11-20 cada=mes conta=corrente cat=contas
+previsto streaming sai 39,90 2026-11-18 cada=mes cartao=roxo cat=lazer
+previsto academia sai 89,90 2026-11-10 cada=mes cartao=verde cat=saude
+previsto guardar guarda 150,00 2026-11-06 cada=mes conta=corrente para=reserva
+
+# ---- dia 1: faturas que já existiam
+2026-11-01 jatinha roxo 305,15 fatura=2026-10
+2026-11-01 jatinha roxo 268,90 fatura=2026-11
+2026-11-01 jatinha preto 154,60 fatura=2026-10
+2026-11-01 jatinha preto 96,20 fatura=2026-11
+2026-11-01 jatinha azul 412,37 fatura=2026-11
+2026-11-01 jatinha verde 187,44 fatura=2026-11
+2026-11-01 gasta azul 480,00 x=10 de=7 fatura=2026-12 fora=sim cat=compras nome="Celular"
+2026-11-01 gasta corrente 6,97 cat=padaria nome="Padaria"
+2026-11-01 espera saldo corrente 1.277,66
+2026-11-01 espera saldo caixinha 640,00
+2026-11-01 espera saldo carteira 45,00
+2026-11-01 espera saldo vale 520,00
+2026-11-01 espera saldo reserva 1.850,00
+2026-11-01 espera fatura azul 2026-11 412,37
+2026-11-01 espera fatura azul 2026-12 120,00
+2026-11-01 espera estado azul 2026-10 paga
+2026-11-01 espera limite azul 2.607,63
+2026-11-01 espera fatura roxo 2026-10 305,15
+2026-11-01 espera fatura roxo 2026-11 268,90
+2026-11-01 espera estado roxo 2026-10 fechada
+2026-11-01 espera limite roxo 2.225,95
+2026-11-01 espera fatura verde 2026-11 187,44
+2026-11-01 espera estado verde 2026-10 paga
+2026-11-01 espera limite verde 1.312,56
+2026-11-01 espera fatura preto 2026-10 154,60
+2026-11-01 espera fatura preto 2026-11 96,20
+2026-11-01 espera estado preto 2026-10 fechada
+2026-11-01 espera limite preto 649,20
+2026-11-01 espera livre 1.657,51
+2026-11-01 espera dia 416,12
+2026-11-01 espera resta 409,15
+2026-11-01 espera dias 4
+2026-11-01 espera sobra 5.876,00
+2026-11-01 espera guardado 1.850,00
+2026-11-01 espera depois 32,82
+2026-11-01 espera amanha 552,50
+2026-11-01 espera gastou 2026-11 126,97
+2026-11-01 espera entrou 2026-11 0,00
+2026-11-01 espera guardou 2026-11 0,00
+2026-11-01 espera categoria compras 2026-11 120,00
+2026-11-01 espera categoria padaria 2026-11 6,97
+nivela sim
+2026-11-01 espera dia 77,91
+2026-11-01 espera resta 70,94
+2026-11-01 espera amanha 80,06
+nivela nao
+
+2026-11-02 paga roxo 2026-10
+2026-11-02 gasta azul 38,90 cat=delivery nome="iFood"
+2026-11-02 espera saldo corrente 972,51
+2026-11-02 espera saldo caixinha 640,00
+2026-11-02 espera saldo carteira 45,00
+2026-11-02 espera saldo vale 520,00
+2026-11-02 espera saldo reserva 1.850,00
+2026-11-02 espera fatura azul 2026-11 451,27
+2026-11-02 espera fatura azul 2026-12 120,00
+2026-11-02 espera estado azul 2026-10 paga
+2026-11-02 espera limite azul 2.568,73
+2026-11-02 espera fatura roxo 2026-11 268,90
+2026-11-02 espera estado roxo 2026-10 paga
+2026-11-02 espera limite roxo 2.531,10
+2026-11-02 espera fatura verde 2026-11 187,44
+2026-11-02 espera estado verde 2026-10 paga
+2026-11-02 espera limite verde 1.312,56
+2026-11-02 espera fatura preto 2026-10 154,60
+2026-11-02 espera fatura preto 2026-11 96,20
+2026-11-02 espera estado preto 2026-10 fechada
+2026-11-02 espera limite preto 649,20
+2026-11-02 espera livre 1.657,51
+2026-11-02 espera dia 552,50
+2026-11-02 espera resta 552,50
+2026-11-02 espera dias 3
+2026-11-02 espera sobra 5.837,10
+2026-11-02 espera guardado 1.850,00
+2026-11-02 espera depois 31,52
+2026-11-02 espera amanha 828,75
+2026-11-02 espera gastou 2026-11 165,87
+2026-11-02 espera entrou 2026-11 0,00
+2026-11-02 espera guardou 2026-11 0,00
+2026-11-02 espera categoria compras 2026-11 120,00
+2026-11-02 espera categoria delivery 2026-11 38,90
+2026-11-02 espera categoria padaria 2026-11 6,97
+nivela sim
+2026-11-02 espera dia 80,06
+2026-11-02 espera resta 41,16
+2026-11-02 espera amanha 81,35
+nivela nao
+
+# ---- lote 1: sumiu uns dias, lança tudo no dia 6
+2026-11-06 aconteceu contracheque data=2026-11-05
+2026-11-06 aconteceu guardar
+2026-11-06 move corrente caixinha 800,00 data=2026-11-05
+2026-11-06 gasta corrente 13,94 data=2026-11-03 cat=transporte nome="Uber"
+2026-11-06 gasta carteira 2,50 data=2026-11-03 cat=doce nome="Maquina de doce"
+2026-11-06 gasta verde 61,35 data=2026-11-04 cat=delivery nome="iFood pizza"
+2026-11-06 gasta corrente 8,45 data=2026-11-05 cat=padaria nome="Padaria"
+2026-11-06 gasta roxo 329,70 x=3 data=2026-11-05 cat=compras nome="Tenis"
+2026-11-06 gasta corrente 217,83 data=2026-11-05 cat=mercado nome="Mercado do mes"
+2026-11-06 gasta vale 84,16 cat=mercado nome="Mercadinho"
+2026-11-06 gasta carteira 5,00 cat=doce nome="Maquina de doce"
+2026-11-06 espera saldo corrente 3.262,29
+2026-11-06 espera saldo caixinha 1.440,00
+2026-11-06 espera saldo carteira 37,50
+2026-11-06 espera saldo vale 435,84
+2026-11-06 espera saldo reserva 2.000,00
+2026-11-06 espera fatura azul 2026-11 451,27
+2026-11-06 espera fatura azul 2026-12 120,00
+2026-11-06 espera fatura azul 2027-01 120,00
+2026-11-06 espera estado azul 2026-11 fechada
+2026-11-06 espera limite azul 2.568,73
+2026-11-06 espera fatura roxo 2026-11 378,80
+2026-11-06 espera fatura roxo 2026-12 109,90
+2026-11-06 espera estado roxo 2026-10 paga
+2026-11-06 espera limite roxo 2.201,40
+2026-11-06 espera fatura verde 2026-11 248,79
+2026-11-06 espera estado verde 2026-10 paga
+2026-11-06 espera limite verde 1.251,21
+2026-11-06 espera fatura preto 2026-10 154,60
+2026-11-06 espera fatura preto 2026-11 96,20
+2026-11-06 espera estado preto 2026-10 fechada
+2026-11-06 espera limite preto 649,20
+2026-11-06 espera livre 2.184,33
+2026-11-06 espera dia 75,49
+2026-11-06 espera resta 70,49
+2026-11-06 espera dias 29
+2026-11-06 espera sobra 4.348,13
+2026-11-06 espera guardado 2.000,00
+2026-11-06 espera depois 110,38
+2026-11-06 espera amanha 78,01
+2026-11-06 espera gastou 2026-11 669,00
+2026-11-06 espera entrou 2026-11 3.480,00
+2026-11-06 espera guardou 2026-11 150,00
+2026-11-06 espera categoria compras 2026-11 229,90
+2026-11-06 espera categoria delivery 2026-11 100,25
+2026-11-06 espera categoria doce 2026-11 7,50
+2026-11-06 espera categoria mercado 2026-11 301,99
+2026-11-06 espera categoria padaria 2026-11 15,42
+2026-11-06 espera categoria transporte 2026-11 13,94
+nivela sim
+2026-11-06 espera dia 75,49
+2026-11-06 espera resta 70,49
+2026-11-06 espera amanha 78,01
+nivela nao
+
+# lembrou de coisas de outubro: no débito é de antes do começo; no cartão já estava na fatura informada
+2026-11-06 gasta corrente 34,90 data=2026-10-30 cat=lazer nome="Bar em outubro"
+2026-11-06 gasta roxo 149,70 x=3 data=2026-10-28 cat=compras nome="Mochila" sim=nafatura
+2026-11-07 paga preto 2026-10
+2026-11-08 aconteceu aluguel
+2026-11-08 move caixinha corrente 120,00
+2026-11-09 gasta preto 119,99 cat=lazer nome="Show"
+2026-11-10 paga azul 2026-11
+2026-11-10 aconteceu academia
+# errou: digitou 139,40 em vez de 13,94; apaga e lança de novo
+2026-11-10 gasta corrente 139,40 cat=transporte nome="Uber errado"
+2026-11-10 exclui "Uber errado"
+2026-11-10 gasta corrente 13,94 cat=transporte nome="Uber"
+2026-11-10 espera saldo corrente 1.967,08
+2026-11-10 espera saldo caixinha 1.165,40
+2026-11-10 espera saldo carteira 37,50
+2026-11-10 espera saldo vale 435,84
+2026-11-10 espera saldo reserva 2.000,00
+2026-11-10 espera fatura azul 2026-12 120,00
+2026-11-10 espera fatura azul 2027-01 120,00
+2026-11-10 espera estado azul 2026-11 paga
+2026-11-10 espera limite azul 3.020,00
+2026-11-10 espera fatura roxo 2026-11 378,80
+2026-11-10 espera fatura roxo 2026-12 159,80
+2026-11-10 espera estado roxo 2026-10 paga
+2026-11-10 espera limite roxo 2.101,60
+2026-11-10 espera fatura verde 2026-11 338,69
+2026-11-10 espera estado verde 2026-10 paga
+2026-11-10 espera limite verde 1.161,31
+2026-11-10 espera fatura preto 2026-11 216,19
+2026-11-10 espera estado preto 2026-10 paga
+2026-11-10 espera limite preto 683,81
+2026-11-10 espera livre 2.170,39
+2026-11-10 espera dia 87,37
+2026-11-10 espera resta 73,43
+2026-11-10 espera dias 25
+2026-11-10 espera sobra 4.214,20
+2026-11-10 espera guardado 2.000,00
+2026-11-10 espera depois 104,90
+2026-11-10 espera amanha 90,43
+2026-11-10 espera gastou 2026-11 1.892,73
+2026-11-10 espera entrou 2026-11 3.480,00
+2026-11-10 espera guardou 2026-11 150,00
+2026-11-10 espera categoria casa 2026-11 950,00
+2026-11-10 espera categoria compras 2026-11 279,80
+2026-11-10 espera categoria delivery 2026-11 100,25
+2026-11-10 espera categoria doce 2026-11 7,50
+2026-11-10 espera categoria lazer 2026-11 119,99
+2026-11-10 espera categoria mercado 2026-11 301,99
+2026-11-10 espera categoria padaria 2026-11 15,42
+2026-11-10 espera categoria saude 2026-11 89,90
+2026-11-10 espera categoria transporte 2026-11 27,88
+nivela sim
+2026-11-10 espera dia 87,37
+2026-11-10 espera resta 73,43
+2026-11-10 espera amanha 90,43
+nivela nao
+
+# ---- lote 2: dia 14, com saldo conferido e gasto lembrado depois
+2026-11-14 aconteceu internet
+2026-11-14 gasta corrente 6,97 data=2026-11-11 cat=padaria nome="Padaria"
+2026-11-14 gasta corrente 2,50 data=2026-11-11 cat=doce nome="Maquina de doce"
+2026-11-14 gasta azul 46,80 data=2026-11-12 cat=delivery nome="iFood"
+2026-11-14 gasta verde 479,60 x=4 data=2026-11-13 cat=casa nome="Aspirador"
+2026-11-14 move corrente carteira 60,00 data=2026-11-13
+2026-11-14 move corrente caixinha 250,00
+2026-11-14 confere corrente 1.498,26
+2026-11-14 confere caixinha 1.420,18
+2026-11-14 gasta corrente 27,40 data=2026-11-12 cat=transporte nome="Uber lembrado" sim=saldo
+2026-11-15 gasta corrente 18,75 data=2026-11-13 cat=lazer nome="Sinuca" sim=saldo
+2026-11-15 gasta verde 22,90 cat=delivery nome="Pastel"
+2026-11-15 espera saldo corrente 1.498,26
+2026-11-15 espera saldo caixinha 1.420,18
+2026-11-15 espera saldo carteira 97,50
+2026-11-15 espera saldo vale 435,84
+2026-11-15 espera saldo reserva 2.000,00
+2026-11-15 espera fatura azul 2026-12 166,80
+2026-11-15 espera fatura azul 2027-01 120,00
+2026-11-15 espera estado azul 2026-11 paga
+2026-11-15 espera limite azul 2.973,20
+2026-11-15 espera fatura roxo 2026-11 378,80
+2026-11-15 espera fatura roxo 2026-12 159,80
+2026-11-15 espera estado roxo 2026-10 paga
+2026-11-15 espera limite roxo 2.101,60
+2026-11-15 espera fatura verde 2026-11 458,59
+2026-11-15 espera fatura verde 2026-12 142,80
+2026-11-15 espera fatura verde 2027-01 119,90
+2026-11-15 espera estado verde 2026-11 fechada
+2026-11-15 espera limite verde 658,81
+2026-11-15 espera fatura preto 2026-11 216,19
+2026-11-15 espera estado preto 2026-10 paga
+2026-11-15 espera limite preto 683,81
+2026-11-15 espera livre 1.996,35
+2026-11-15 espera dia 99,81
+2026-11-15 espera resta 99,81
+2026-11-15 espera dias 20
+2026-11-15 espera sobra 5.258,46
+2026-11-15 espera guardado 2.000,00
+2026-11-15 espera depois 98,78
+2026-11-15 espera amanha 105,07
+2026-11-15 espera gastou 2026-11 2.237,85
+2026-11-15 espera entrou 2026-11 3.480,00
+2026-11-15 espera guardou 2026-11 150,00
+2026-11-15 espera categoria casa 2026-11 1.069,90
+2026-11-15 espera categoria compras 2026-11 279,80
+2026-11-15 espera categoria contas 2026-11 99,90
+2026-11-15 espera categoria delivery 2026-11 169,95
+2026-11-15 espera categoria doce 2026-11 10,00
+2026-11-15 espera categoria lazer 2026-11 138,74
+2026-11-15 espera categoria mercado 2026-11 301,99
+2026-11-15 espera categoria padaria 2026-11 22,39
+2026-11-15 espera categoria saude 2026-11 89,90
+2026-11-15 espera categoria transporte 2026-11 55,28
+nivela sim
+2026-11-15 espera dia 99,64
+2026-11-15 espera resta 76,74
+2026-11-15 espera amanha 101,17
+nivela nao
+
+# ---- lote 3: dia 21. Esquece a fatura verde que vence dia 22
+2026-11-21 aconteceu streaming
+2026-11-21 aconteceu luz valor=157,86
+2026-11-21 gasta corrente 7,49 data=2026-11-16 cat=padaria nome="Padaria"
+2026-11-21 gasta corrente 13,94 data=2026-11-17 cat=transporte nome="Uber"
+2026-11-21 gasta corrente 2,50 data=2026-11-17 cat=doce nome="Maquina de doce"
+2026-11-21 gasta roxo 38,90 data=2026-11-18 cat=delivery nome="iFood"
+2026-11-21 gasta preto 258,00 x=6 data=2026-11-19 cat=compras nome="Fone"
+2026-11-21 gasta azul 154,37 data=2026-11-20 cat=mercado nome="Mercado"
+2026-11-21 move caixinha corrente 300,00 data=2026-11-20
+2026-11-21 move corrente caixinha 180,00
+2026-11-21 recebe corrente 280,00 data=2026-11-20 cat=extra nome="Bico de fim de semana" sim=previsto
+2026-11-21 gasta carteira 15,00 cat=lazer nome="Sorvete"
+2026-11-21 espera saldo corrente 1.716,47
+2026-11-21 espera saldo caixinha 1.300,18
+2026-11-21 espera saldo carteira 82,50
+2026-11-21 espera saldo vale 435,84
+2026-11-21 espera saldo reserva 2.000,00
+2026-11-21 espera fatura azul 2026-12 321,17
+2026-11-21 espera fatura azul 2027-01 120,00
+2026-11-21 espera estado azul 2026-11 paga
+2026-11-21 espera limite azul 2.818,83
+2026-11-21 espera fatura roxo 2026-11 457,60
+2026-11-21 espera fatura roxo 2026-12 159,80
+2026-11-21 espera estado roxo 2026-10 paga
+2026-11-21 espera limite roxo 2.022,80
+2026-11-21 espera fatura verde 2026-11 458,59
+2026-11-21 espera fatura verde 2026-12 142,80
+2026-11-21 espera fatura verde 2027-01 119,90
+2026-11-21 espera estado verde 2026-11 fechada
+2026-11-21 espera limite verde 658,81
+2026-11-21 espera fatura preto 2026-11 259,19
+2026-11-21 espera fatura preto 2026-12 43,00
+2026-11-21 espera estado preto 2026-10 paga
+2026-11-21 espera limite preto 425,81
+2026-11-21 espera livre 2.182,96
+2026-11-21 espera dia 156,99
+2026-11-21 espera resta 141,99
+2026-11-21 espera dias 14
+2026-11-21 espera sobra 5.247,70
+2026-11-21 espera guardado 2.000,00
+2026-11-21 espera depois 92,42
+2026-11-21 espera amanha 167,92
+2026-11-21 espera gastou 2026-11 2.710,81
+2026-11-21 espera entrou 2026-11 3.760,00
+2026-11-21 espera guardou 2026-11 150,00
+2026-11-21 espera categoria casa 2026-11 1.069,90
+2026-11-21 espera categoria compras 2026-11 322,80
+2026-11-21 espera categoria contas 2026-11 257,76
+2026-11-21 espera categoria delivery 2026-11 208,85
+2026-11-21 espera categoria doce 2026-11 12,50
+2026-11-21 espera categoria lazer 2026-11 193,64
+2026-11-21 espera categoria mercado 2026-11 456,36
+2026-11-21 espera categoria padaria 2026-11 29,88
+2026-11-21 espera categoria saude 2026-11 89,90
+2026-11-21 espera categoria transporte 2026-11 69,22
+nivela sim
+2026-11-21 espera dia 112,51
+2026-11-21 espera resta 97,51
+2026-11-21 espera amanha 114,72
+nivela nao
+
+# ---- dia 24: a verde venceu e ficou esquecida
+2026-11-24 gasta corrente 9,30 cat=padaria nome="Padaria"
+2026-11-24 gasta roxo 72,15 cat=saude nome="Farmacia"
+2026-11-24 gasta azul 31,20 cat=delivery nome="iFood"
+2026-11-24 espera saldo corrente 1.707,17
+2026-11-24 espera saldo caixinha 1.300,18
+2026-11-24 espera saldo carteira 82,50
+2026-11-24 espera saldo vale 435,84
+2026-11-24 espera saldo reserva 2.000,00
+2026-11-24 espera fatura azul 2026-12 352,37
+2026-11-24 espera fatura azul 2027-01 120,00
+2026-11-24 espera estado azul 2026-11 paga
+2026-11-24 espera limite azul 2.787,63
+2026-11-24 espera fatura roxo 2026-11 529,75
+2026-11-24 espera fatura roxo 2026-12 159,80
+2026-11-24 espera estado roxo 2026-10 paga
+2026-11-24 espera limite roxo 1.950,65
+2026-11-24 espera fatura verde 2026-11 458,59
+2026-11-24 espera fatura verde 2026-12 142,80
+2026-11-24 espera fatura verde 2027-01 119,90
+2026-11-24 espera estado verde 2026-11 atrasada
+2026-11-24 espera limite verde 658,81
+2026-11-24 espera fatura preto 2026-11 259,19
+2026-11-24 espera fatura preto 2026-12 43,00
+2026-11-24 espera estado preto 2026-10 paga
+2026-11-24 espera limite preto 425,81
+2026-11-24 espera livre 2.101,51
+2026-11-24 espera dia 198,45
+2026-11-24 espera resta 117,00
+2026-11-24 espera dias 11
+2026-11-24 espera sobra 5.135,05
+2026-11-24 espera guardado 2.000,00
+2026-11-24 espera depois 91,41
+2026-11-24 espera amanha 210,15
+2026-11-24 espera gastou 2026-11 2.823,46
+2026-11-24 espera entrou 2026-11 3.760,00
+2026-11-24 espera guardou 2026-11 150,00
+2026-11-24 espera categoria casa 2026-11 1.069,90
+2026-11-24 espera categoria compras 2026-11 322,80
+2026-11-24 espera categoria contas 2026-11 257,76
+2026-11-24 espera categoria delivery 2026-11 240,05
+2026-11-24 espera categoria doce 2026-11 12,50
+2026-11-24 espera categoria lazer 2026-11 193,64
+2026-11-24 espera categoria mercado 2026-11 456,36
+2026-11-24 espera categoria padaria 2026-11 39,18
+2026-11-24 espera categoria saude 2026-11 162,05
+2026-11-24 espera categoria transporte 2026-11 69,22
+nivela sim
+2026-11-24 espera dia 120,19
+2026-11-24 espera resta 7,54
+2026-11-24 espera amanha 120,37
+nivela nao
+
+2026-11-27 paga verde 2026-11
+2026-11-27 gasta roxo 899,90 x=10 data=2026-11-25 cat=compras nome="Cadeira"
+2026-11-27 devolvem roxo 109,90 data=2026-11-26 cat=compras nome="Estorno tenis"
+2026-11-27 gasta corrente 64,00 data=2026-11-26 cat=lazer nome="Rodizio"
+2026-11-27 devolvem corrente 32,00 cat=lazer nome="Amigo pagou metade"
+2026-11-27 espera saldo corrente 1.216,58
+2026-11-27 espera saldo caixinha 1.300,18
+2026-11-27 espera saldo carteira 82,50
+2026-11-27 espera saldo vale 435,84
+2026-11-27 espera saldo reserva 2.000,00
+2026-11-27 espera fatura azul 2026-12 352,37
+2026-11-27 espera fatura azul 2027-01 120,00
+2026-11-27 espera estado azul 2026-11 paga
+2026-11-27 espera limite azul 2.787,63
+2026-11-27 espera fatura roxo 2026-11 529,75
+2026-11-27 espera fatura roxo 2026-12 139,89
+2026-11-27 espera fatura roxo 2027-01 249,79
+2026-11-27 espera estado roxo 2026-11 fechada
+2026-11-27 espera limite roxo 1.160,65
+2026-11-27 espera fatura verde 2026-12 142,80
+2026-11-27 espera fatura verde 2027-01 119,90
+2026-11-27 espera estado verde 2026-11 paga
+2026-11-27 espera limite verde 1.117,40
+2026-11-27 espera fatura preto 2026-11 259,19
+2026-11-27 espera fatura preto 2026-12 43,00
+2026-11-27 espera estado preto 2026-10 paga
+2026-11-27 espera limite preto 425,81
+2026-11-27 espera livre 2.069,51
+2026-11-27 espera dia 258,68
+2026-11-27 espera resta 258,68
+2026-11-27 espera dias 8
+2026-11-27 espera sobra 4.923,26
+2026-11-27 espera guardado 2.000,00
+2026-11-27 espera depois 92,05
+2026-11-27 espera amanha 295,64
+2026-11-27 espera gastou 2026-11 2.835,55
+2026-11-27 espera entrou 2026-11 3.760,00
+2026-11-27 espera guardou 2026-11 150,00
+2026-11-27 espera categoria casa 2026-11 1.069,90
+2026-11-27 espera categoria compras 2026-11 302,89
+2026-11-27 espera categoria contas 2026-11 257,76
+2026-11-27 espera categoria delivery 2026-11 240,05
+2026-11-27 espera categoria doce 2026-11 12,50
+2026-11-27 espera categoria lazer 2026-11 225,64
+2026-11-27 espera categoria mercado 2026-11 456,36
+2026-11-27 espera categoria padaria 2026-11 39,18
+2026-11-27 espera categoria saude 2026-11 162,05
+2026-11-27 espera categoria transporte 2026-11 69,22
+nivela sim
+2026-11-27 espera dia 126,23
+2026-11-27 espera resta 126,23
+2026-11-27 espera amanha 129,55
+nivela nao
+
+# ---- roxo: paga só uma parte
+2026-12-02 paga roxo 2026-11 valor=250,00
+2026-12-02 gasta corrente 6,97 data=2026-11-30 cat=padaria nome="Padaria"
+2026-12-02 gasta corrente 41,86 data=2026-12-01 cat=transporte nome="Uber ida e volta"
+2026-12-02 gasta azul 89,90 cat=compras nome="Camiseta"
+2026-12-02 espera saldo corrente 917,75
+2026-12-02 espera saldo caixinha 1.300,18
+2026-12-02 espera saldo carteira 82,50
+2026-12-02 espera saldo vale 435,84
+2026-12-02 espera saldo reserva 2.000,00
+2026-12-02 espera fatura azul 2026-12 442,27
+2026-12-02 espera fatura azul 2027-01 120,00
+2026-12-02 espera estado azul 2026-11 paga
+2026-12-02 espera limite azul 2.697,73
+2026-12-02 espera fatura roxo 2026-11 279,75
+2026-12-02 espera fatura roxo 2026-12 139,89
+2026-12-02 espera fatura roxo 2027-01 249,79
+2026-12-02 espera estado roxo 2026-11 fechada
+2026-12-02 espera limite roxo 1.410,65
+2026-12-02 espera fatura verde 2026-12 142,80
+2026-12-02 espera fatura verde 2027-01 119,90
+2026-12-02 espera estado verde 2026-11 paga
+2026-12-02 espera limite verde 1.117,40
+2026-12-02 espera fatura preto 2026-11 259,19
+2026-12-02 espera fatura preto 2026-12 43,00
+2026-12-02 espera fatura preto 2027-01 43,00
+2026-12-02 espera estado preto 2026-11 fechada
+2026-12-02 espera limite preto 425,81
+2026-12-02 espera livre 2.020,68
+2026-12-02 espera dia 673,56
+2026-12-02 espera resta 673,56
+2026-12-02 espera dias 3
+2026-12-02 espera sobra 8.071,53
+2026-12-02 espera guardado 2.000,00
+2026-12-02 espera depois 89,15
+2026-12-02 espera amanha 1.010,34
+2026-12-02 espera gastou 2026-11 2.842,52
+2026-12-02 espera entrou 2026-11 3.760,00
+2026-12-02 espera guardou 2026-11 150,00
+2026-12-02 espera categoria casa 2026-11 1.069,90
+2026-12-02 espera categoria compras 2026-11 302,89
+2026-12-02 espera categoria contas 2026-11 257,76
+2026-12-02 espera categoria delivery 2026-11 240,05
+2026-12-02 espera categoria doce 2026-11 12,50
+2026-12-02 espera categoria lazer 2026-11 225,64
+2026-12-02 espera categoria mercado 2026-11 456,36
+2026-12-02 espera categoria padaria 2026-11 46,15
+2026-12-02 espera categoria saude 2026-11 162,05
+2026-12-02 espera categoria transporte 2026-11 69,22
+2026-12-02 espera gastou 2026-12 664,45
+2026-12-02 espera entrou 2026-12 0,00
+2026-12-02 espera guardou 2026-12 0,00
+2026-12-02 espera categoria casa 2026-12 119,90
+2026-12-02 espera categoria compras 2026-12 502,69
+2026-12-02 espera categoria transporte 2026-12 41,86
+nivela sim
+2026-12-02 espera dia 143,36
+2026-12-02 espera resta 53,46
+2026-12-02 espera amanha 144,98
+nivela nao
+
+# ---- lote 4: dia 4, véspera do pagamento
+2026-12-04 move caixinha corrente 400,00
+2026-12-04 gasta azul 38,90 data=2026-12-03 cat=delivery nome="iFood"
+2026-12-04 gasta vale 133,71 data=2026-12-03 cat=mercado nome="Mercadinho"
+2026-12-04 gasta corrente 23,45 cat=delivery nome="Marmita"
+2026-12-04 espera saldo corrente 1.294,30
+2026-12-04 espera saldo caixinha 900,18
+2026-12-04 espera saldo carteira 82,50
+2026-12-04 espera saldo vale 302,13
+2026-12-04 espera saldo reserva 2.000,00
+2026-12-04 espera fatura azul 2026-12 442,27
+2026-12-04 espera fatura azul 2027-01 158,90
+2026-12-04 espera fatura azul 2027-02 120,00
+2026-12-04 espera estado azul 2026-12 fechada
+2026-12-04 espera limite azul 2.658,83
+2026-12-04 espera fatura roxo 2026-11 279,75
+2026-12-04 espera fatura roxo 2026-12 139,89
+2026-12-04 espera fatura roxo 2027-01 249,79
+2026-12-04 espera estado roxo 2026-11 atrasada
+2026-12-04 espera limite roxo 1.410,65
+2026-12-04 espera fatura verde 2026-12 142,80
+2026-12-04 espera fatura verde 2027-01 119,90
+2026-12-04 espera estado verde 2026-11 paga
+2026-12-04 espera limite verde 1.117,40
+2026-12-04 espera fatura preto 2026-11 259,19
+2026-12-04 espera fatura preto 2026-12 43,00
+2026-12-04 espera fatura preto 2027-01 43,00
+2026-12-04 espera estado preto 2026-11 fechada
+2026-12-04 espera limite preto 425,81
+2026-12-04 espera livre 1.997,23
+2026-12-04 espera dia 2.020,68
+2026-12-04 espera resta 1.997,23
+2026-12-04 espera dias 1
+2026-12-04 espera sobra 6.939,18
+2026-12-04 espera guardado 2.000,00
+2026-12-04 espera depois 89,15
+2026-12-04 espera amanha 153,58
+2026-12-04 espera gastou 2026-11 2.842,52
+2026-12-04 espera entrou 2026-11 3.760,00
+2026-12-04 espera guardou 2026-11 150,00
+2026-12-04 espera categoria casa 2026-11 1.069,90
+2026-12-04 espera categoria compras 2026-11 302,89
+2026-12-04 espera categoria contas 2026-11 257,76
+2026-12-04 espera categoria delivery 2026-11 240,05
+2026-12-04 espera categoria doce 2026-11 12,50
+2026-12-04 espera categoria lazer 2026-11 225,64
+2026-12-04 espera categoria mercado 2026-11 456,36
+2026-12-04 espera categoria padaria 2026-11 46,15
+2026-12-04 espera categoria saude 2026-11 162,05
+2026-12-04 espera categoria transporte 2026-11 69,22
+2026-12-04 espera gastou 2026-12 860,51
+2026-12-04 espera entrou 2026-12 0,00
+2026-12-04 espera guardou 2026-12 0,00
+2026-12-04 espera categoria casa 2026-12 119,90
+2026-12-04 espera categoria compras 2026-12 502,69
+2026-12-04 espera categoria delivery 2026-12 62,35
+2026-12-04 espera categoria mercado 2026-12 133,71
+2026-12-04 espera categoria transporte 2026-12 41,86
+nivela sim
+2026-12-04 espera dia 149,51
+2026-12-04 espera resta 126,06
+2026-12-04 espera amanha 99,95
+nivela nao
+
+2026-12-05 aconteceu contracheque valor=3.512,77
+2026-12-05 paga roxo 2026-11
+2026-12-06 aconteceu guardar
+2026-12-06 move corrente caixinha 900,00
+2026-12-07 paga preto 2026-11
+2026-12-08 aconteceu aluguel
+2026-12-10 paga azul 2026-12
+2026-12-10 aconteceu academia
+2026-12-10 gasta verde 58,70 cat=lazer nome="Cinema"
+2026-12-10 espera saldo corrente 2.085,05
+2026-12-10 espera saldo caixinha 1.540,99
+2026-12-10 espera saldo carteira 82,50
+2026-12-10 espera saldo vale 302,13
+2026-12-10 espera saldo reserva 2.150,00
+2026-12-10 espera fatura azul 2027-01 158,90
+2026-12-10 espera fatura azul 2027-02 120,00
+2026-12-10 espera estado azul 2026-12 paga
+2026-12-10 espera limite azul 3.101,10
+2026-12-10 espera fatura roxo 2026-12 139,89
+2026-12-10 espera fatura roxo 2027-01 249,79
+2026-12-10 espera estado roxo 2026-11 paga
+2026-12-10 espera limite roxo 1.690,40
+2026-12-10 espera fatura verde 2026-12 291,40
+2026-12-10 espera fatura verde 2027-01 119,90
+2026-12-10 espera estado verde 2026-11 paga
+2026-12-10 espera limite verde 968,80
+2026-12-10 espera fatura preto 2026-12 43,00
+2026-12-10 espera fatura preto 2027-01 43,00
+2026-12-10 espera estado preto 2026-11 paga
+2026-12-10 espera limite preto 685,00
+2026-12-10 espera livre 4.735,15
+2026-12-10 espera dia 184,37
+2026-12-10 espera resta 125,67
+2026-12-10 espera dias 26
+2026-12-10 espera sobra 6.913,25
+2026-12-10 espera guardado 2.150,00
+2026-12-10 espera depois 46,33
+2026-12-10 espera amanha 189,40
+2026-12-10 espera gastou 2026-11 2.842,52
+2026-12-10 espera entrou 2026-11 3.760,00
+2026-12-10 espera guardou 2026-11 150,00
+2026-12-10 espera categoria casa 2026-11 1.069,90
+2026-12-10 espera categoria compras 2026-11 302,89
+2026-12-10 espera categoria contas 2026-11 257,76
+2026-12-10 espera categoria delivery 2026-11 240,05
+2026-12-10 espera categoria doce 2026-11 12,50
+2026-12-10 espera categoria lazer 2026-11 225,64
+2026-12-10 espera categoria mercado 2026-11 456,36
+2026-12-10 espera categoria padaria 2026-11 46,15
+2026-12-10 espera categoria saude 2026-11 162,05
+2026-12-10 espera categoria transporte 2026-11 69,22
+2026-12-10 espera gastou 2026-12 1.959,11
+2026-12-10 espera entrou 2026-12 3.512,77
+2026-12-10 espera guardou 2026-12 150,00
+2026-12-10 espera categoria casa 2026-12 1.069,90
+2026-12-10 espera categoria compras 2026-12 502,69
+2026-12-10 espera categoria delivery 2026-12 62,35
+2026-12-10 espera categoria lazer 2026-12 58,70
+2026-12-10 espera categoria mercado 2026-12 133,71
+2026-12-10 espera categoria saude 2026-12 89,90
+2026-12-10 espera categoria transporte 2026-12 41,86
+nivela sim
+2026-12-10 espera dia 109,30
+2026-12-10 espera resta 50,60
+2026-12-10 espera amanha 110,20
+nivela nao
+
+# ---- lote 5: oito dias sem anotar, confere antes de lançar e lembra depois
+2026-12-18 aconteceu internet
+2026-12-18 aconteceu streaming
+2026-12-18 aconteceu decimo
+2026-12-18 confere corrente 3.470,02
+2026-12-18 gasta corrente 7,49 data=2026-12-11 cat=padaria nome="Padaria" sim=saldo
+2026-12-18 gasta corrente 2,50 data=2026-12-12 cat=doce nome="Maquina de doce" sim=saldo
+2026-12-18 gasta corrente 2,50 data=2026-12-15 cat=doce nome="Maquina de doce" sim=saldo
+2026-12-18 gasta corrente 189,32 data=2026-12-13 cat=mercado nome="Mercado" sim=saldo
+2026-12-18 gasta corrente 13,94 data=2026-12-16 cat=transporte nome="Uber" sim=saldo
+2026-12-18 confere azul 310,00 fatura=2027-01
+2026-12-18 gasta verde 44,90 data=2026-12-14 cat=delivery nome="iFood"
+2026-12-18 gasta azul 620,00 x=5 data=2026-12-16 cat=compras nome="Presentes"
+2026-12-18 gasta roxo 27,35 cat=delivery nome="Acai"
+2026-12-18 gasta corrente 12,60 cat=padaria nome="Padaria"
+2026-12-18 espera saldo corrente 3.457,42
+2026-12-18 espera saldo caixinha 1.540,99
+2026-12-18 espera saldo carteira 82,50
+2026-12-18 espera saldo vale 302,13
+2026-12-18 espera saldo reserva 2.150,00
+2026-12-18 espera fatura azul 2027-01 434,00
+2026-12-18 espera fatura azul 2027-02 244,00
+2026-12-18 espera estado azul 2026-12 paga
+2026-12-18 espera limite azul 2.330,00
+2026-12-18 espera fatura roxo 2026-12 207,14
+2026-12-18 espera fatura roxo 2027-01 249,79
+2026-12-18 espera estado roxo 2026-11 paga
+2026-12-18 espera limite roxo 1.623,15
+2026-12-18 espera fatura verde 2026-12 336,30
+2026-12-18 espera fatura verde 2027-01 119,90
+2026-12-18 espera fatura verde 2027-02 119,90
+2026-12-18 espera estado verde 2026-12 fechada
+2026-12-18 espera limite verde 923,90
+2026-12-18 espera fatura preto 2026-12 43,00
+2026-12-18 espera fatura preto 2027-01 43,00
+2026-12-18 espera estado preto 2026-11 paga
+2026-12-18 espera limite preto 685,00
+2026-12-18 espera livre 4.395,17
+2026-12-18 espera dia 246,39
+2026-12-18 espera resta 206,44
+2026-12-18 espera dias 18
+2026-12-18 espera sobra 5.846,17
+2026-12-18 espera guardado 2.150,00
+2026-12-18 espera depois 37,46
+2026-12-18 espera amanha 258,53
+2026-12-18 espera gastou 2026-11 2.842,52
+2026-12-18 espera entrou 2026-11 3.760,00
+2026-12-18 espera guardou 2026-11 150,00
+2026-12-18 espera categoria casa 2026-11 1.069,90
+2026-12-18 espera categoria compras 2026-11 302,89
+2026-12-18 espera categoria contas 2026-11 257,76
+2026-12-18 espera categoria delivery 2026-11 240,05
+2026-12-18 espera categoria doce 2026-11 12,50
+2026-12-18 espera categoria lazer 2026-11 225,64
+2026-12-18 espera categoria mercado 2026-11 456,36
+2026-12-18 espera categoria padaria 2026-11 46,15
+2026-12-18 espera categoria saude 2026-11 162,05
+2026-12-18 espera categoria transporte 2026-11 69,22
+2026-12-18 espera gastou 2026-12 2.523,51
+2026-12-18 espera entrou 2026-12 5.252,77
+2026-12-18 espera guardou 2026-12 150,00
+2026-12-18 espera categoria casa 2026-12 1.069,90
+2026-12-18 espera categoria compras 2026-12 626,69
+2026-12-18 espera categoria contas 2026-12 99,90
+2026-12-18 espera categoria delivery 2026-12 134,60
+2026-12-18 espera categoria doce 2026-12 5,00
+2026-12-18 espera categoria lazer 2026-12 98,60
+2026-12-18 espera categoria mercado 2026-12 323,03
+2026-12-18 espera categoria padaria 2026-12 20,09
+2026-12-18 espera categoria saude 2026-12 89,90
+2026-12-18 espera categoria transporte 2026-12 55,80
+nivela sim
+2026-12-18 espera dia 114,21
+2026-12-18 espera resta 74,26
+2026-12-18 espera amanha 115,76
+nivela nao
+
+2026-12-22 paga verde 2026-12
+2026-12-22 aconteceu luz data=2026-12-20
+2026-12-22 move corrente reserva 1.000,00
+2026-12-22 move reserva corrente 350,00
+2026-12-22 gasta corrente 312,48 data=2026-12-21 cat=mercado nome="Ceia"
+2026-12-22 gasta corrente 86,00 data=2026-12-19 cat=lazer nome="Confra"
+2026-12-22 exclui "Confra"
+2026-12-22 exclui "Presentes"
+2026-12-22 gasta azul 620,00 x=5 data=2026-12-16 cat=compras nome="Presentes" sim=nafatura
+2026-12-22 gasta corrente 68,00 data=2026-12-19 cat=lazer nome="Confra"
+2026-12-22 espera saldo corrente 1.948,34
+2026-12-22 espera saldo caixinha 1.540,99
+2026-12-22 espera saldo carteira 82,50
+2026-12-22 espera saldo vale 302,13
+2026-12-22 espera saldo reserva 2.800,00
+2026-12-22 espera fatura azul 2027-01 310,00
+2026-12-22 espera fatura azul 2027-02 244,00
+2026-12-22 espera estado azul 2026-12 paga
+2026-12-22 espera limite azul 2.454,00
+2026-12-22 espera fatura roxo 2026-12 207,14
+2026-12-22 espera fatura roxo 2027-01 249,79
+2026-12-22 espera estado roxo 2026-11 paga
+2026-12-22 espera limite roxo 1.623,15
+2026-12-22 espera fatura verde 2027-01 119,90
+2026-12-22 espera fatura verde 2027-02 119,90
+2026-12-22 espera estado verde 2026-12 paga
+2026-12-22 espera limite verde 1.260,20
+2026-12-22 espera fatura preto 2026-12 43,00
+2026-12-22 espera fatura preto 2027-01 43,00
+2026-12-22 espera estado preto 2026-11 paga
+2026-12-22 espera limite preto 685,00
+2026-12-22 espera livre 3.364,69
+2026-12-22 espera dia 240,33
+2026-12-22 espera resta 240,33
+2026-12-22 espera dias 14
+2026-12-22 espera sobra 4.939,69
+2026-12-22 espera guardado 2.800,00
+2026-12-22 espera depois 41,46
+2026-12-22 espera amanha 258,82
+2026-12-22 espera gastou 2026-11 2.842,52
+2026-12-22 espera entrou 2026-11 3.760,00
+2026-12-22 espera guardou 2026-11 150,00
+2026-12-22 espera categoria casa 2026-11 1.069,90
+2026-12-22 espera categoria compras 2026-11 302,89
+2026-12-22 espera categoria contas 2026-11 257,76
+2026-12-22 espera categoria delivery 2026-11 240,05
+2026-12-22 espera categoria doce 2026-11 12,50
+2026-12-22 espera categoria lazer 2026-11 225,64
+2026-12-22 espera categoria mercado 2026-11 456,36
+2026-12-22 espera categoria padaria 2026-11 46,15
+2026-12-22 espera categoria saude 2026-11 162,05
+2026-12-22 espera categoria transporte 2026-11 69,22
+2026-12-22 espera gastou 2026-12 3.046,29
+2026-12-22 espera entrou 2026-12 5.252,77
+2026-12-22 espera guardou 2026-12 800,00
+2026-12-22 espera categoria casa 2026-12 1.069,90
+2026-12-22 espera categoria compras 2026-12 626,69
+2026-12-22 espera categoria contas 2026-12 242,20
+2026-12-22 espera categoria delivery 2026-12 134,60
+2026-12-22 espera categoria doce 2026-12 5,00
+2026-12-22 espera categoria lazer 2026-12 166,60
+2026-12-22 espera categoria mercado 2026-12 635,51
+2026-12-22 espera categoria padaria 2026-12 20,09
+2026-12-22 espera categoria saude 2026-12 89,90
+2026-12-22 espera categoria transporte 2026-12 55,80
+nivela sim
+2026-12-22 espera dia 103,33
+2026-12-22 espera resta 103,33
+2026-12-22 espera amanha 105,68
+nivela nao
+
+# ---- lote 6: dia 30, fecha o ano e confere
+2026-12-30 gasta preto 74,90 data=2026-12-27 cat=lazer nome="Jogo"
+2026-12-30 gasta preto 33,10 data=2026-12-28 cat=delivery nome="Hamburguer"
+2026-12-30 gasta roxo 51,64 data=2026-12-26 cat=transporte nome="Gasolina"
+2026-12-30 gasta corrente 11,94 data=2026-12-29 cat=padaria nome="Padaria"
+2026-12-30 gasta carteira 7,50 data=2026-12-28 cat=doce nome="Maquina de doce"
+2026-12-30 move caixinha corrente 210,00 data=2026-12-24
+2026-12-30 confere caixinha 1.395,00
+2026-12-30 gasta corrente 13,94 cat=transporte nome="Uber"
+2026-12-30 espera saldo corrente 2.132,46
+2026-12-30 espera saldo caixinha 1.395,00
+2026-12-30 espera saldo carteira 75,00
+2026-12-30 espera saldo vale 302,13
+2026-12-30 espera saldo reserva 2.800,00
+2026-12-30 espera fatura azul 2027-01 310,00
+2026-12-30 espera fatura azul 2027-02 244,00
+2026-12-30 espera estado azul 2026-12 paga
+2026-12-30 espera limite azul 2.454,00
+2026-12-30 espera fatura roxo 2026-12 207,14
+2026-12-30 espera fatura roxo 2027-01 301,43
+2026-12-30 espera fatura roxo 2027-02 89,99
+2026-12-30 espera estado roxo 2026-12 fechada
+2026-12-30 espera limite roxo 1.571,51
+2026-12-30 espera fatura verde 2027-01 119,90
+2026-12-30 espera fatura verde 2027-02 119,90
+2026-12-30 espera estado verde 2026-12 paga
+2026-12-30 espera limite verde 1.260,20
+2026-12-30 espera fatura preto 2026-12 117,90
+2026-12-30 espera fatura preto 2027-01 76,10
+2026-12-30 espera fatura preto 2027-02 43,00
+2026-12-30 espera estado preto 2026-12 fechada
+2026-12-30 espera limite preto 577,00
+2026-12-30 espera livre 3.395,32
+2026-12-30 espera dia 568,21
+2026-12-30 espera resta 554,27
+2026-12-30 espera dias 6
+2026-12-30 espera sobra 7.807,99
+2026-12-30 espera guardado 2.800,00
+2026-12-30 espera depois 37,37
+2026-12-30 espera amanha 679,06
+2026-12-30 espera gastou 2026-11 2.842,52
+2026-12-30 espera entrou 2026-11 3.760,00
+2026-12-30 espera guardou 2026-11 150,00
+2026-12-30 espera categoria casa 2026-11 1.069,90
+2026-12-30 espera categoria compras 2026-11 302,89
+2026-12-30 espera categoria contas 2026-11 257,76
+2026-12-30 espera categoria delivery 2026-11 240,05
+2026-12-30 espera categoria doce 2026-11 12,50
+2026-12-30 espera categoria lazer 2026-11 225,64
+2026-12-30 espera categoria mercado 2026-11 456,36
+2026-12-30 espera categoria padaria 2026-11 46,15
+2026-12-30 espera categoria saude 2026-11 162,05
+2026-12-30 espera categoria transporte 2026-11 69,22
+2026-12-30 espera gastou 2026-12 3.239,31
+2026-12-30 espera entrou 2026-12 5.252,77
+2026-12-30 espera guardou 2026-12 800,00
+2026-12-30 espera categoria casa 2026-12 1.069,90
+2026-12-30 espera categoria compras 2026-12 626,69
+2026-12-30 espera categoria contas 2026-12 242,20
+2026-12-30 espera categoria delivery 2026-12 167,70
+2026-12-30 espera categoria doce 2026-12 12,50
+2026-12-30 espera categoria lazer 2026-12 241,50
+2026-12-30 espera categoria mercado 2026-12 635,51
+2026-12-30 espera categoria padaria 2026-12 32,03
+2026-12-30 espera categoria saude 2026-12 89,90
+2026-12-30 espera categoria transporte 2026-12 121,38
+nivela sim
+2026-12-30 espera dia 123,46
+2026-12-30 espera resta 109,52
+2026-12-30 espera amanha 126,50
+nivela nao

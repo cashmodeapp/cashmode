@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Financeiro" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@drawable/window_opening</item>
+    </style>
+</resources>

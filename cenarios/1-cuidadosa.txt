@@ -1,0 +1,313 @@
+nivela nao   # a primeira rodada foi calculada com a regra simples
+# PERSONA 1, "A cuidadosa" (fictícia). 01/11/2026 a 30/12/2026.
+# Uma conta de uso, uma reserva, um cartão pouco usado e muitos micro-gastos. Olha todo dia quanto pode gastar.
+# Os valores de "espera" saíram de uma conta feita fora do app, a partir das regras escritas em docs/.
+# Da tela veio só a DATA da sobra ("Depois de pagar tudo até..."): a regra dela não está escrita.
+
+# ---------------------------------------------------------------- cadastro
+conta principal uso 684,37 2026-11-01 banco=BancoA
+conta emergencia reserva 3.200,00 2026-11-01 banco=BancoA
+cartao lilas fecha=28 vence=7 paga=principal limite=1.800,00 banco=BancoA desde=2026-11-01
+categoria lanche orcado=180,00
+categoria mercado orcado=600,00
+categoria ifood orcado=150,00
+categoria transporte
+categoria casa
+categoria contas
+categoria lazer
+categoria saude
+categoria compras
+categoria renda tipo=entrada
+categoria extra tipo=entrada
+previsto salario entra 2.050,00 2026-11-05 cada=mes conta=principal cat=renda
+previsto decimo entra 1.025,00 2026-11-30 conta=principal cat=renda
+previsto decimo2 entra 820,00 2026-12-18 conta=principal cat=renda
+previsto bolos entra 90,00 2026-11-25 conta=principal cat=extra certo=nao
+previsto aluguel sai 780,00 2026-11-10 cada=mes conta=principal cat=casa
+previsto luz sai 118,00 2026-11-15 cada=mes conta=principal cat=contas
+previsto internet sai 89,90 2026-11-20 cada=mes conta=principal cat=contas
+previsto streaming sai 27,90 2026-11-12 cada=mes cartao=lilas cat=lazer
+previsto guardar guarda 200,00 2026-11-06 cada=mes conta=principal para=emergencia
+2026-11-01 jatinha lilas 213,45 fatura=2026-10        # fechou 28/10, vence 07/11
+2026-11-01 jatinha lilas 64,90 fatura=2026-11         # a que ainda soma
+
+# ---------------------------------------------------------------- novembro
+2026-11-01 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-11-01 gasta principal 23,48 cat=mercado nome="Hortifruti"
+2026-11-02 gasta principal 2,50 cat=lanche nome="Maquina de doce"
+2026-11-02 gasta principal 38,90 cat=ifood nome="iFood"
+2026-11-03 gasta principal 13,94 cat=transporte nome="Uber"
+2026-11-03 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-11-04 gasta principal 4,40 cat=transporte nome="Onibus"
+2026-11-04 gasta principal 4,40 cat=transporte nome="Onibus volta"
+2026-11-04 gasta principal 11,25 cat=lanche nome="Cafe e pao de queijo"
+2026-11-05 aconteceu salario
+2026-11-05 gasta principal 187,63 cat=mercado nome="Mercado do mes"
+2026-11-06 aconteceu guardar
+2026-11-06 gasta principal 2,50 cat=lanche nome="Maquina de doce"
+2026-11-07 paga lilas 2026-10
+2026-11-07 gasta principal 41,80 cat=lazer nome="Cinema"
+2026-11-08 gasta principal 8,30 cat=lanche nome="Padaria" data=2026-11-07
+2026-11-08 gasta principal 64,00 cat=ifood nome="Pizza dividida"
+2026-11-09 devolvem principal 32,00 cat=ifood nome="Pix da metade da pizza"
+2026-11-09 gasta principal 13,94 cat=transporte nome="Uber"
+2026-11-10 aconteceu aluguel
+2026-11-10 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-11-11 gasta lilas 189,90 x=3 cat=compras nome="Tenis"
+2026-11-11 gasta principal 17,35 cat=saude nome="Farmacia"
+2026-11-12 aconteceu streaming
+2026-11-12 gasta principal 2,50 cat=lanche nome="Maquina de doce"
+2026-11-12 gasta principal 9,97 cat=lanche nome="Padaria"
+2026-11-12 gasta lilas 46,70 cat=compras nome="Presente"
+# conferencia de 2026-11-12, calculada fora do app
+2026-11-12 espera estado lilas 2026-10 paga
+2026-11-12 espera estado lilas 2026-11 aberta
+2026-11-12 espera dias 23
+2026-11-12 espera livre 1.922,25
+2026-11-12 espera dia 50,54
+2026-11-12 espera resta 38,07
+2026-11-12 espera amanha 52,77
+2026-11-12 espera depois 47,71
+2026-11-12 espera guardado 3.400,00
+2026-11-12 espera sobra 3.569,45
+2026-11-12 espera saldo principal 1.105,15
+2026-11-12 espera saldo emergencia 3.400,00
+2026-11-12 espera fatura lilas 2026-10 0,00
+2026-11-12 espera fatura lilas 2026-11 202,80
+2026-11-12 espera fatura lilas 2026-12 63,30
+2026-11-12 espera fatura lilas 2027-01 63,30
+2026-11-12 espera limite lilas 1.470,60
+2026-11-12 espera gastou 2026-11 1.353,67
+2026-11-12 espera entrou 2026-11 2.050,00
+2026-11-12 espera guardou 2026-11 200,00
+nivela sim   # secao 9, itens 1 a 3: o menor entre simples e dois periodos, calculado fora do app
+2026-11-12 espera dia 50,54
+2026-11-12 espera resta -8,63
+2026-11-12 espera amanha 52,77
+nivela nao
+2026-11-13 gasta principal 29,90 cat=ifood nome="iFood"
+2026-11-14 gasta principal 54,12 cat=mercado nome="Feira"
+2026-11-15 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-11-16 aconteceu luz valor=126,43 data=2026-11-16
+2026-11-16 gasta principal 4,40 cat=transporte nome="Onibus"
+2026-11-17 gasta principal 2,50 cat=lanche nome="Maquina de doce"
+2026-11-17 gasta principal 2,50 cat=lanche nome="Maquina de doce"
+2026-11-18 gasta principal 15,76 cat=transporte nome="Uber"
+2026-11-19 gasta principal 72,89 cat=mercado nome="Mercado"
+2026-11-20 aconteceu internet
+2026-11-20 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-11-21 gasta principal 38,90 cat=ifood nome="iFood"
+2026-11-22 confere principal 650,41                    # AJUSTE
+2026-11-23 gasta principal 3,50 cat=lanche nome="Bala que faltou" data=2026-11-21 sim=saldo
+2026-11-23 gasta principal 13,94 cat=transporte nome="Uber"
+2026-11-24 move emergencia principal 150,00
+2026-11-24 gasta principal 162,30 cat=saude nome="Dentista"
+# conferencia de 2026-11-24, calculada fora do app
+2026-11-24 espera dias 11
+2026-11-24 espera livre 1.649,17
+2026-11-24 espera dia 131,07
+2026-11-24 espera resta -31,23
+2026-11-24 espera amanha 124,83
+2026-11-24 espera depois 47,71
+2026-11-24 espera guardado 3.250,00
+2026-11-24 espera sobra 3.296,37
+2026-11-24 espera saldo principal 624,17
+2026-11-24 espera saldo emergencia 3.250,00
+2026-11-24 espera fatura lilas 2026-10 0,00
+2026-11-24 espera fatura lilas 2026-11 202,80
+2026-11-24 espera fatura lilas 2026-12 63,30
+2026-11-24 espera fatura lilas 2027-01 63,30
+2026-11-24 espera limite lilas 1.470,60
+2026-11-24 espera gastou 2026-11 1.984,65
+2026-11-24 espera entrou 2026-11 2.050,00
+2026-11-24 espera guardou 2026-11 50,00
+nivela sim   # secao 9, itens 1 a 3: o menor entre simples e dois periodos, calculado fora do app
+2026-11-24 espera dia 78,35
+2026-11-24 espera resta -83,95
+2026-11-24 espera amanha 76,30
+nivela nao
+2026-11-25 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-11-26 gasta principal 5,25 cat=lanche nome="Agua e bala"
+2026-11-27 aconteceu bolos valor=85,00
+2026-11-27 gasta lilas 59,99 cat=compras nome="Blusa"
+2026-11-28 gasta lilas 100,00 x=3 cat=casa nome="Panela"       # dia do fechamento: cai na seguinte; 100/3 não fecha
+2026-11-28 gasta principal 33,60 cat=lazer nome="Barzinho"
+# conferencia de 2026-11-28, calculada fora do app
+2026-11-28 espera estado lilas 2026-11 fechada
+2026-11-28 espera estado lilas 2026-12 aberta
+2026-11-28 espera dias 7
+2026-11-28 espera livre 1.688,35
+2026-11-28 espera dia 245,99
+2026-11-28 espera resta 212,39
+2026-11-28 espera amanha 281,39
+2026-11-28 espera depois 45,78
+2026-11-28 espera guardado 3.250,00
+2026-11-28 espera sobra 4.833,12
+2026-11-28 espera saldo principal 663,35
+2026-11-28 espera saldo emergencia 3.250,00
+2026-11-28 espera fatura lilas 2026-10 0,00
+2026-11-28 espera fatura lilas 2026-11 262,79
+2026-11-28 espera fatura lilas 2026-12 96,64
+2026-11-28 espera fatura lilas 2027-01 96,63
+2026-11-28 espera fatura lilas 2027-02 33,33
+2026-11-28 espera limite lilas 1.310,61
+2026-11-28 espera gastou 2026-11 2.123,80
+2026-11-28 espera entrou 2026-11 2.135,00
+2026-11-28 espera guardou 2026-11 50,00
+nivela sim   # secao 9, itens 1 a 3: o menor entre simples e dois periodos, calculado fora do app
+2026-11-28 espera dia 82,66
+2026-11-28 espera resta 15,72
+2026-11-28 espera amanha 83,99
+nivela nao
+2026-11-29 gasta principal 47,18 cat=mercado nome="Feira"
+2026-11-30 aconteceu decimo valor=1.004,40
+2026-11-30 gasta principal 6,97 cat=lanche nome="Padaria"
+
+# ---------------------------------------------------------------- dezembro
+2026-12-01 gasta principal 2,50 cat=lanche nome="Maquina de doce"
+2026-12-01 gasta principal 13,94 cat=transporte nome="Uber"
+2026-12-02 gasta principal 38,90 cat=ifood nome="iFood"
+2026-12-02 gasta principal 8,80 cat=transporte nome="Onibus ida e volta"
+2026-12-03 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-12-03 gasta lilas 24,90 cat=compras nome="Capinha"
+# conferencia de 2026-12-03, calculada fora do app
+2026-12-03 espera dias 2
+2026-12-03 espera livre 1.542,49
+2026-12-03 espera dia 774,73
+2026-12-03 espera resta 767,76
+2026-12-03 espera amanha 1.542,49
+2026-12-03 espera depois 45,78
+2026-12-03 espera guardado 3.250,00
+2026-12-03 espera sobra 4.662,36
+2026-12-03 espera saldo principal 1.542,49
+2026-12-03 espera saldo emergencia 3.250,00
+2026-12-03 espera fatura lilas 2026-10 0,00
+2026-12-03 espera fatura lilas 2026-11 262,79
+2026-12-03 espera fatura lilas 2026-12 121,54
+2026-12-03 espera fatura lilas 2027-01 96,63
+2026-12-03 espera fatura lilas 2027-02 33,33
+2026-12-03 espera limite lilas 1.285,71
+2026-12-03 espera gastou 2026-11 2.177,95
+2026-12-03 espera entrou 2026-11 3.139,40
+2026-12-03 espera guardou 2026-11 50,00
+2026-12-03 espera categoria casa 2026-11 813,34
+2026-12-03 espera categoria compras 2026-11 169,99
+2026-12-03 espera categoria contas 2026-11 216,33
+2026-12-03 espera categoria ifood 2026-11 139,70
+2026-12-03 espera categoria lanche 2026-11 99,56
+2026-12-03 espera categoria lazer 2026-11 103,30
+2026-12-03 espera categoria mercado 2026-11 385,30
+2026-12-03 espera categoria saude 2026-11 179,65
+2026-12-03 espera categoria transporte 2026-11 70,78
+2026-12-03 espera gastou 2026-12 192,64
+2026-12-03 espera entrou 2026-12 0,00
+2026-12-03 espera guardou 2026-12 0,00
+2026-12-03 espera categoria casa 2026-12 33,33
+2026-12-03 espera categoria compras 2026-12 88,20
+2026-12-03 espera categoria ifood 2026-12 38,90
+2026-12-03 espera categoria lanche 2026-12 9,47
+2026-12-03 espera categoria transporte 2026-12 22,74
+nivela sim   # secao 9, itens 1 a 3: o menor entre simples e dois periodos, calculado fora do app
+2026-12-03 espera dia 89,96
+2026-12-03 espera resta 58,09
+2026-12-03 espera amanha 92,55
+nivela nao
+2026-12-04 aconteceu salario                             # dia 5 é sábado: caiu na sexta
+2026-12-04 gasta principal 203,77 cat=mercado nome="Mercado do mes"
+2026-12-05 devolvem lilas 59,99 cat=compras nome="Estorno da blusa"
+2026-12-06 aconteceu guardar valor=350,00
+2026-12-06 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-12-07 paga lilas 2026-11
+2026-12-07 gasta principal 2,50 cat=lanche nome="Maquina de doce"
+2026-12-08 gasta principal 52,40 cat=lazer nome="Amigo oculto"
+2026-12-09 gasta principal 14,94 cat=transporte nome="Uber"
+2026-12-10 aconteceu aluguel
+2026-12-10 gasta principal 9,97 cat=lanche nome="Padaria"
+2026-12-11 gasta principal 43,90 cat=ifood nome="iFood"
+2026-12-12 aconteceu streaming valor=29,90
+2026-12-12 gasta principal 61,35 cat=mercado nome="Feira"
+2026-12-13 gasta principal 2,50 cat=lanche nome="Maquina de doce"
+2026-12-14 gasta principal 4,40 cat=transporte nome="Onibus"
+2026-12-15 aconteceu luz valor=109,87
+2026-12-15 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-12-16 gasta principal 25,00 cat=lanche nome="Lancado por engano"
+2026-12-16 exclui "Lancado por engano"
+2026-12-17 gasta principal 13,94 cat=transporte nome="Uber"
+2026-12-18 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-12-18 gasta principal 31,45 cat=saude nome="Farmacia"
+# conferencia de 2026-12-18, calculada fora do app
+2026-12-18 espera estado lilas 2026-11 paga
+2026-12-18 espera estado lilas 2026-12 aberta
+2026-12-18 espera dias 18
+2026-12-18 espera livre 2.357,90
+2026-12-18 espera dia 133,12
+2026-12-18 espera resta 94,70
+2026-12-18 espera amanha 138,70
+2026-12-18 espera depois 24,85
+2026-12-18 espera guardado 3.600,00
+2026-12-18 espera sobra 4.116,45
+2026-12-18 espera saldo principal 1.627,80
+2026-12-18 espera saldo emergencia 3.600,00
+2026-12-18 espera fatura lilas 2026-10 0,00
+2026-12-18 espera fatura lilas 2026-11 0,00
+2026-12-18 espera fatura lilas 2026-12 91,45
+2026-12-18 espera fatura lilas 2027-01 96,63
+2026-12-18 espera fatura lilas 2027-02 33,33
+2026-12-18 espera limite lilas 1.578,59
+2026-12-18 espera gastou 2026-12 1.514,45
+2026-12-18 espera entrou 2026-12 2.050,00
+2026-12-18 espera guardou 2026-12 350,00
+nivela sim   # secao 9, itens 1 a 3: o menor entre simples e dois periodos, calculado fora do app
+2026-12-18 espera dia 64,63
+2026-12-18 espera resta 26,21
+2026-12-18 espera amanha 65,17
+nivela nao
+2026-12-18 aconteceu decimo2 valor=805,66
+2026-12-19 gasta principal 118,60 cat=compras nome="Presentes"
+2026-12-20 aconteceu internet
+2026-12-21 gasta principal 38,90 cat=ifood nome="iFood"
+2026-12-22 gasta principal 96,42 cat=mercado nome="Ceia"
+2026-12-23 move principal emergencia 400,00
+2026-12-24 gasta principal 19,94 cat=transporte nome="Uber"
+2026-12-26 gasta principal 6,97 cat=lanche nome="Padaria"
+2026-12-27 gasta principal 2,50 cat=lanche nome="Maquina de doce"
+2026-12-28 gasta lilas 74,80 cat=lazer nome="Ingresso"
+2026-12-29 gasta principal 27,15 cat=mercado nome="Hortifruti"
+2026-12-30 gasta principal 13,94 cat=transporte nome="Uber"
+2026-12-30 gasta principal 8,30 cat=lanche nome="Padaria"
+# conferencia de 2026-12-30, calculada fora do app
+2026-12-30 espera estado lilas 2026-12 fechada
+2026-12-30 espera estado lilas 2027-01 aberta
+2026-12-30 espera dias 6
+2026-12-30 espera livre 1.610,84
+2026-12-30 espera dia 272,18
+2026-12-30 espera resta 249,94
+2026-12-30 espera amanha 322,16
+2026-12-30 espera depois 24,85
+2026-12-30 espera guardado 4.000,00
+2026-12-30 espera sobra 4.032,16
+2026-12-30 espera saldo principal 1.610,84
+2026-12-30 espera saldo emergencia 4.000,00
+2026-12-30 espera fatura lilas 2026-10 0,00
+2026-12-30 espera fatura lilas 2026-11 0,00
+2026-12-30 espera fatura lilas 2026-12 91,45
+2026-12-30 espera fatura lilas 2027-01 171,43
+2026-12-30 espera fatura lilas 2027-02 33,33
+2026-12-30 espera limite lilas 1.503,79
+2026-12-30 espera gastou 2026-12 2.011,87
+2026-12-30 espera entrou 2026-12 2.855,66
+2026-12-30 espera guardou 2026-12 750,00
+2026-12-30 espera categoria casa 2026-12 813,33
+2026-12-30 espera categoria compras 2026-12 146,81
+2026-12-30 espera categoria contas 2026-12 199,77
+2026-12-30 espera categoria ifood 2026-12 121,70
+2026-12-30 espera categoria lanche 2026-12 63,12
+2026-12-30 espera categoria lazer 2026-12 157,10
+2026-12-30 espera categoria mercado 2026-12 388,69
+2026-12-30 espera categoria saude 2026-12 31,45
+2026-12-30 espera categoria transporte 2026-12 89,90
+nivela sim   # secao 9, itens 1 a 3: o menor entre simples e dois periodos, calculado fora do app
+2026-12-30 espera dia 64,96
+2026-12-30 espera resta 42,72
+2026-12-30 espera amanha 66,15
+nivela nao

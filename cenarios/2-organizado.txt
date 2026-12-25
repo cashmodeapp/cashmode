@@ -1,0 +1,397 @@
+nivela nao    # a primeira rodada foi calculada com a regra simples
+# Persona 2 (fictícia), "O organizado de finanças": três instituições, caixinha de uso, reserva,
+# investimento travado até dezembro, contas fixas, orçamento por categoria e conferência toda semana.
+# 01/11/2026 a 30/12/2026. Salário dia 5. Os valores de "espera" vêm de um cálculo próprio, feito só com as regras escritas.
+# "Sobra" vai até o vencimento da fatura aberta que vence por último ou a véspera do corte (seção 9.4).
+# Blocos "nivela sim": segunda rodada, seção 9.1 a 9.3 (menor entre simples e dois períodos).
+# Parcela quebrada: os centavos que sobram ficam na primeira.
+
+conta azul uso 1.380,00 2026-11-01 banco="Banco Azul"
+conta verde uso 712,35 2026-11-01 banco="Banco Verde"
+conta caixinha caixinha 600,00 2026-11-01 banco="Banco Verde"
+conta reserva reserva 6.500,00 2026-11-01 banco="Banco Verde"
+conta cdb guardado 4.000,00 2026-11-01 banco="Corretora Norte"
+conta vale uso 380,00 2026-11-01 livre=nao
+conta carteira dinheiro 60,00 2026-11-01
+cartao roxo fecha=3 vence=10 paga=verde limite=4.000,00 banco="Banco Verde" desde=2026-11-01
+cartao preto fecha=25 vence=5 paga=azul limite=6.000,00 banco="Banco Azul" desde=2026-11-01
+
+categoria mercado orcado=900,00
+categoria fora orcado=350,00
+categoria transporte orcado=250,00
+categoria casa orcado=1.600,00
+categoria saude orcado=150,00
+categoria lazer orcado=200,00
+categoria compras orcado=400,00
+categoria renda tipo=entrada
+
+previsto salario entra 4.800,00 2026-11-05 cada=mes conta=azul cat=renda
+previsto vaga entra 150,00 2026-11-20 cada=mes conta=verde cat=renda    # aluga a vaga da garagem
+previsto decimo1 entra 2.200,00 2026-11-30 conta=azul cat=renda
+previsto decimo2 entra 1.850,00 2026-12-18 conta=azul cat=renda
+previsto freela entra 600,00 2026-11-20 conta=verde certo=nao cat=renda
+previsto guardar guarda 500,00 2026-11-06 cada=mes conta=azul para=reserva
+previsto aluguel sai 1.250,00 2026-11-10 cada=mes conta=azul cat=casa
+previsto internet sai 99,90 2026-11-12 cada=mes conta=azul cat=casa
+previsto luz sai 180,00 2026-11-15 cada=mes conta=azul cat=casa
+previsto streaming sai 39,90 2026-11-14 cada=mes cartao=preto cat=lazer
+previsto academia sai 89,90 2026-11-08 cada=mes cartao=roxo cat=saude
+previsto seguro sai 640,00 2026-12-21 cada=ano conta=azul
+previsto resgate guarda 4.000,00 2026-12-15 conta=cdb para=azul    # o CDB vence
+muda salario 2026-12-05 data=2026-12-04    # dia 5 é sábado: cai na sexta
+
+# --- Semana 1: cadastro das faturas que já existiam
+2026-11-01 jatinha preto 780,45 fatura=2026-10
+2026-11-01 jatinha preto 145,90 fatura=2026-11
+2026-11-01 jatinha roxo 634,20 fatura=2026-11
+2026-11-01 gasta roxo 1.500,00 x=10 de=5 fatura=2026-12 fora=sim cat=compras nome="Notebook"
+2026-11-01 espera estado preto 2026-10 fechada
+2026-11-01 espera estado roxo 2026-11 aberta
+2026-11-01 espera dias 4
+2026-11-01 espera livre 2.752,35
+2026-11-01 espera dia 688,08
+2026-11-01 gasta azul 6,97 cat=fora nome="Padaria"
+2026-11-01 gasta carteira 2,50 cat=fora nome="Máquina de doce"
+2026-11-01 espera resta 678,61
+nivela sim
+2026-11-01 espera dia 146,82
+2026-11-01 espera resta 137,35
+2026-11-01 espera amanha 151,72
+nivela nao
+2026-11-02 gasta preto 187,43 cat=mercado nome="Mercado do mês"
+2026-11-02 gasta roxo 13,94 cat=transporte nome="Uber"    # véspera do fechamento: fatura de novembro
+2026-11-02 espera fatura roxo 2026-11 648,14
+2026-11-03 gasta roxo 38,90 cat=fora nome="iFood"    # dia do fechamento: cai na de dezembro
+2026-11-03 gasta vale 27,50 cat=fora nome="Almoço no vale"
+2026-11-03 espera fatura roxo 2026-12 288,90
+2026-11-03 espera resta 1.371,44
+nivela sim
+2026-11-03 espera dia 156,82
+2026-11-03 espera resta 117,92
+2026-11-03 espera amanha 162,86
+nivela nao
+2026-11-04 gasta azul 11,48 cat=fora nome="Café e pão de queijo"
+2026-11-04 gasta verde 23,00 cat=transporte nome="Recarga do bilhete"
+
+# --- Dia do salário
+2026-11-05 espera dias 29
+2026-11-05 aconteceu salario
+2026-11-05 paga preto 2026-10
+2026-11-05 espera estado preto 2026-10 paga
+2026-11-05 move azul caixinha 1.200,00
+2026-11-05 move azul verde 900,00
+2026-11-05 gasta azul 19,90 cat=fora nome="Almoço"
+2026-11-05 espera saldo azul 3.261,20
+2026-11-05 espera saldo verde 1.589,35
+2026-11-05 espera saldo caixinha 1.800,00
+2026-11-05 espera livre 6.380,01
+2026-11-05 espera dia 167,99
+2026-11-05 espera resta 148,09
+2026-11-05 espera guardado 10.500,00
+nivela sim
+2026-11-05 espera dia 167,99
+2026-11-05 espera resta 148,09
+2026-11-05 espera amanha 174,16
+nivela nao
+2026-11-06 aconteceu guardar
+2026-11-06 gasta roxo 199,99 x=3 cat=compras nome="Tênis"    # parcela que não fecha: 66,67 + 66,66 + 66,66
+2026-11-06 gasta preto 54,37 cat=mercado nome="Hortifruti"
+2026-11-07 gasta azul 42,80 cat=lazer nome="Cinema"
+2026-11-07 gasta carteira 8,00 cat=fora nome="Água de coco"
+2026-11-08 aconteceu academia
+2026-11-08 confere azul 2.690,60    # o banco tem 27,80 a menos; não lembrou do quê
+2026-11-08 confere verde 1.589,35
+2026-11-08 confere caixinha 1.804,63    # rendimento da semana
+2026-11-08 confere roxo 648,14 fatura=2026-11
+2026-11-08 espera saldo azul 2.690,60
+2026-11-09 gasta azul 27,80 data=2026-11-07 cat=saude nome="Farmácia" sim=saldo    # lembrou: já estava no saldo
+2026-11-09 espera saldo azul 2.690,60
+2026-11-09 espera categoria saude 2026-11 117,70
+2026-11-09 gasta roxo 12,86 cat=transporte nome="Uber"
+2026-11-10 paga roxo 2026-11
+2026-11-10 aconteceu aluguel
+2026-11-10 gasta azul 6,97 cat=fora nome="Padaria"
+2026-11-10 espera saldo verde 941,21
+2026-11-10 espera estado roxo 2026-11 paga
+2026-11-10 espera resta 198,33
+nivela sim
+2026-11-10 espera dia 205,30
+2026-11-10 espera resta 198,33
+2026-11-10 espera amanha 215,74
+nivela nao
+
+# --- Semana 2
+2026-11-11 gasta vale 31,20 cat=fora nome="Almoço no vale"
+2026-11-11 gasta azul 64,00 cat=fora nome="Pizza dividida"
+2026-11-11 devolvem azul 32,00 cat=fora nome="Pix do amigo da pizza"
+2026-11-11 espera resta 183,74
+nivela sim
+2026-11-11 espera dia 215,74
+2026-11-11 espera resta 183,74
+2026-11-11 espera amanha 225,94
+nivela nao
+2026-11-12 aconteceu internet
+2026-11-13 gasta preto 212,68 cat=mercado nome="Mercado"
+2026-11-13 gasta carteira 2,50 cat=fora nome="Máquina de doce"
+2026-11-14 aconteceu streaming
+2026-11-14 gasta preto 89,90 cat=lazer nome="Show"
+2026-11-15 aconteceu luz valor=194,37    # veio mais cara que o previsto
+2026-11-15 gasta azul 38,90 cat=fora nome="iFood"
+2026-11-15 confere azul 1.068,46
+2026-11-15 confere caixinha 1.809,75
+2026-11-15 confere preto 754,08 fatura=2026-11    # a fatura tem 23,90 a mais
+2026-11-15 espera saldo azul 1.068,46
+2026-11-15 espera saldo verde 941,21
+2026-11-15 espera saldo caixinha 1.809,75
+2026-11-15 espera saldo reserva 7.000,00
+2026-11-15 espera saldo cdb 4.000,00
+2026-11-15 espera saldo vale 321,30
+2026-11-15 espera saldo carteira 47,00
+2026-11-15 espera fatura preto 2026-11 754,08
+2026-11-15 espera fatura roxo 2026-12 458,33
+2026-11-15 espera fatura roxo 2027-01 316,66
+2026-11-15 espera limite roxo 2.158,35
+2026-11-15 espera livre 6.216,42
+2026-11-15 espera dias 19
+2026-11-15 espera dia 270,35
+2026-11-15 espera resta 231,45
+2026-11-15 espera amanha 286,88
+2026-11-15 espera depois 157,97
+2026-11-15 espera sobra 8.054,01
+2026-11-15 espera guardado 11.000,00
+2026-11-15 espera gastou 2026-11 2.882,34
+2026-11-15 espera entrou 2026-11 4.800,00
+2026-11-15 espera guardou 2026-11 500,00
+2026-11-15 espera categoria fora 2026-11 226,82
+2026-11-15 espera categoria casa 2026-11 1.544,27
+2026-11-15 espera categoria compras 2026-11 316,67
+nivela sim
+2026-11-15 espera dia 258,29
+2026-11-15 espera resta 219,39
+2026-11-15 espera amanha 262,68
+nivela nao
+
+# --- Semana 3
+2026-11-16 gasta preto 23,90 data=2026-11-12 cat=transporte nome="Estacionamento" sim=nafatura
+2026-11-16 espera fatura preto 2026-11 754,08
+2026-11-16 gasta azul 15,50 cat=transporte nome="Uber"
+2026-11-17 gasta roxo 129,90 cat=compras nome="Camiseta"
+2026-11-17 move azul carteira 100,00    # saque
+2026-11-18 gasta carteira 24,00 cat=fora nome="Feira"
+2026-11-18 devolvem roxo 129,90 cat=compras nome="Devolução da camiseta"
+2026-11-18 espera fatura roxo 2026-12 458,33
+2026-11-19 gasta azul 47,35 cat=mercado nome="Açougue"
+2026-11-20 aconteceu vaga
+2026-11-20 recebe verde 450,00 cat=renda sim=previsto nome="Freela"    # veio menos que os 600 e era "talvez"
+2026-11-20 gasta verde 58,60 cat=lazer nome="Bar"
+2026-11-21 gasta preto 176,09 cat=mercado nome="Mercado"
+2026-11-22 confere azul 905,61
+2026-11-22 confere verde 1.482,61
+2026-11-22 confere caixinha 1.815,05
+2026-11-22 espera saldo verde 1.482,61
+2026-11-22 espera livre 6.526,27
+2026-11-22 espera dia 540,78
+2026-11-22 espera depois 141,96
+nivela sim
+2026-11-22 espera dia 301,54
+2026-11-22 espera resta 301,54
+2026-11-22 espera amanha 308,55
+nivela nao
+2026-11-23 gasta azul 6,97 cat=fora nome="Padaria"
+2026-11-24 gasta preto 74,99 cat=compras nome="Livro"    # véspera do fechamento
+2026-11-25 gasta preto 459,90 x=4 cat=compras nome="Cadeira"    # dia do fechamento: na de dezembro: 114,99 + 3 de 114,97
+2026-11-25 espera fatura preto 2026-11 1.005,16
+2026-11-25 espera fatura preto 2026-12 114,99
+2026-11-25 espera estado preto 2026-11 fechada
+2026-11-26 gasta vale 29,90 cat=fora nome="Almoço no vale"
+2026-11-27 gasta azul 83,25 cat=saude nome="Dentista, retorno"
+2026-11-28 gasta azul 310,00 fora=sim cat=casa nome="Conserto da geladeira"
+2026-11-28 espera resta 1.021,00
+nivela sim
+2026-11-28 espera dia 336,64
+2026-11-28 espera resta 336,64
+2026-11-28 espera amanha 345,74
+nivela nao
+2026-11-29 confere azul 492,99
+2026-11-29 confere caixinha 1.820,46
+2026-11-29 confere preto 1.005,16 fatura=2026-11
+2026-11-30 gasta azul 12,40 data=2026-11-26 cat=transporte nome="Pedágio" sim=saldo
+2026-11-30 aconteceu decimo1
+2026-11-30 move azul reserva 2.300,00
+2026-11-30 gasta azul 21,30 cat=fora nome="Almoço"
+
+# --- Fechamento de novembro
+2026-11-30 espera saldo azul 371,69
+2026-11-30 espera saldo verde 1.482,61
+2026-11-30 espera saldo caixinha 1.820,46
+2026-11-30 espera saldo reserva 9.300,00
+2026-11-30 espera saldo carteira 123,00
+2026-11-30 espera fatura preto 2026-11 1.005,16
+2026-11-30 espera fatura preto 2026-12 114,99
+2026-11-30 espera fatura roxo 2026-12 458,33
+2026-11-30 espera livre 3.797,76
+2026-11-30 espera dias 4
+2026-11-30 espera dia 954,76
+2026-11-30 espera resta 933,46
+2026-11-30 espera sobra 15.109,48
+2026-11-30 espera guardado 13.300,00
+2026-11-30 espera gastou 2026-11 3.881,58
+2026-11-30 espera entrou 2026-11 7.600,00
+2026-11-30 espera guardou 2026-11 2.800,00
+2026-11-30 espera categoria mercado 2026-11 677,92
+2026-11-30 espera categoria fora 2026-11 308,99
+2026-11-30 espera categoria transporte 2026-11 101,60
+2026-11-30 espera categoria casa 2026-11 1.854,27
+2026-11-30 espera categoria saude 2026-11 200,95
+2026-11-30 espera categoria lazer 2026-11 231,20
+2026-11-30 espera categoria compras 2026-11 506,65
+nivela sim
+2026-11-30 espera dia 291,26
+2026-11-30 espera resta 269,96
+2026-11-30 espera amanha 298,98
+nivela nao
+
+# --- Dezembro: salário na sexta, dia 4
+2026-12-01 gasta azul 9,50 cat=fora nome="Padaria"
+2026-12-02 gasta roxo 16,72 cat=transporte nome="Uber"
+2026-12-03 espera dias 1
+2026-12-03 espera dia 3.788,26
+nivela sim
+2026-12-03 espera dia 316,30
+2026-12-03 espera resta 316,30
+2026-12-03 espera amanha 203,12
+nivela nao
+2026-12-04 aconteceu salario
+2026-12-04 espera dias 32
+2026-12-04 paga preto 2026-11 valor=500,00    # paga parte antes do vencimento
+2026-12-04 espera fatura preto 2026-11 505,16
+2026-12-04 move azul verde 1.000,00
+2026-12-04 move caixinha reserva 1.500,00
+2026-12-04 move azul reserva 1.500,00
+2026-12-04 espera livre 7.438,15
+2026-12-04 espera dia 205,28
+nivela sim
+2026-12-04 espera dia 155,50
+2026-12-04 espera resta 155,50
+2026-12-04 espera amanha 158,01
+nivela nao
+2026-12-05 paga preto 2026-11
+2026-12-05 espera estado preto 2026-11 paga
+2026-12-05 gasta preto 248,16 cat=mercado nome="Mercado do mês"
+2026-12-06 aconteceu guardar
+2026-12-06 confere azul 1.157,03
+2026-12-06 confere verde 2.482,61
+2026-12-06 confere caixinha 326,48
+2026-12-07 gasta azul 35,60 cat=fora nome="Almoço"
+2026-12-08 aconteceu academia
+2026-12-08 move verde azul 600,00
+2026-12-08 gasta azul 89,90 cat=compras nome="Presente de amigo oculto"
+2026-12-09 gasta carteira 12,00 cat=fora nome="Pastel"
+2026-12-10 paga roxo 2026-12
+2026-12-10 aconteceu aluguel valor=1.275,00    # reajuste
+2026-12-10 espera saldo verde 1.407,56
+2026-12-11 gasta roxo 620,00 x=4 cat=compras nome="Presentes de Natal"
+2026-12-12 aconteceu internet
+2026-12-13 gasta azul 45,90 cat=fora nome="iFood"
+2026-12-13 confere azul 210,73
+2026-12-13 confere cdb 4.126,38    # rendimento antes do resgate
+2026-12-13 espera saldo azul 210,73
+2026-12-13 espera saldo cdb 4.126,38
+2026-12-13 espera guardado 16.926,38
+2026-12-13 espera livre 7.235,77
+2026-12-13 espera dias 23
+2026-12-13 espera dia 316,59    # o resgate só entra no dia 15: o aperto é antes
+2026-12-13 espera resta 270,69
+2026-12-13 espera sobra 9.321,16
+2026-12-13 espera depois 63,08
+2026-12-13 espera fatura roxo 2027-01 561,56
+2026-12-13 espera fatura roxo 2027-02 471,66
+2026-12-13 espera fatura preto 2026-12 363,15
+2026-12-13 espera limite preto 5.291,94
+nivela sim
+2026-12-13 espera dia 171,05
+2026-12-13 espera resta 125,15
+2026-12-13 espera amanha 173,42
+nivela nao
+2026-12-14 aconteceu streaming
+2026-12-15 aconteceu luz valor=171,08
+2026-12-15 aconteceu resgate valor=4.126,38
+2026-12-15 move azul reserva 2.000,00
+2026-12-16 gasta azul 1.349,00 fora=sim cat=casa nome="Fogão"
+2026-12-16 gasta azul 18,40 cat=transporte nome="Uber"
+2026-12-16 espera saldo azul 798,63
+2026-12-16 espera saldo cdb 0,00
+2026-12-16 espera saldo reserva 14.800,00
+2026-12-16 espera livre 4.003,67
+2026-12-16 espera dia 201,10
+2026-12-16 espera resta 182,70
+2026-12-16 espera guardou 2026-12 1.373,62
+2026-12-16 espera guardado 14.800,00
+nivela sim
+2026-12-16 espera dia 117,20
+2026-12-16 espera resta 98,80
+2026-12-16 espera amanha 119,18
+nivela nao
+
+# --- Reta final
+2026-12-17 gasta preto 132,55 cat=mercado nome="Mercado"
+2026-12-18 aconteceu decimo2
+2026-12-18 recebe vale 380,00 cat=renda nome="Recarga do vale"
+2026-12-19 gasta azul 72,00 cat=lazer nome="Confraternização"
+2026-12-20 aconteceu vaga
+2026-12-20 confere azul 2.576,63
+2026-12-20 confere verde 1.557,56
+2026-12-20 confere caixinha 332,88
+2026-12-21 aconteceu seguro valor=655,20
+2026-12-21 gasta vale 33,70 cat=fora nome="Almoço no vale"
+2026-12-22 gasta roxo 13,94 cat=transporte nome="Uber"
+2026-12-23 gasta preto 298,77 cat=mercado nome="Ceia"
+2026-12-24 gasta azul 6,97 cat=fora nome="Padaria"
+2026-12-25 gasta preto 44,90 cat=fora nome="iFood"    # dia do fechamento: cai em janeiro
+2026-12-26 gasta azul 26,30 cat=transporte nome="Uber"
+2026-12-27 confere azul 1.848,16
+2026-12-27 confere verde 1.557,56
+2026-12-27 confere caixinha 339,43
+2026-12-27 confere preto 834,37 fatura=2026-12
+2026-12-28 gasta azul 40,00 data=2026-12-23 cat=lazer nome="Pix do bolão" sim=saldo
+2026-12-29 gasta verde 52,40 cat=fora nome="Jantar"
+2026-12-30 gasta azul 14,25 cat=fora nome="Padaria"
+2026-12-30 gasta azul 999,00 data=2027-01-02 cat=lazer nome="Pousada"    # agendado
+2026-12-30 espera saldo azul 1.833,91
+2026-12-30 espera saldo verde 1.505,16
+2026-12-30 espera saldo caixinha 339,43
+2026-12-30 espera saldo reserva 14.800,00
+2026-12-30 espera saldo cdb 0,00
+2026-12-30 espera saldo vale 637,70
+2026-12-30 espera saldo carteira 111,00
+2026-12-30 espera fatura preto 2026-12 834,37
+2026-12-30 espera fatura preto 2027-01 159,87
+2026-12-30 espera fatura roxo 2027-01 575,50
+2026-12-30 espera livre 2.790,50
+2026-12-30 espera dias 6
+2026-12-30 espera dia 467,45
+2026-12-30 espera resta 453,20
+2026-12-30 espera amanha 558,10
+2026-12-30 espera depois 48,71
+2026-12-30 espera sobra 8.900,96
+2026-12-30 espera guardado 14.800,00
+2026-12-30 espera gastou 2026-12 5.478,57
+2026-12-30 espera entrou 2026-12 7.180,00
+2026-12-30 espera guardou 2026-12 1.373,62
+2026-12-30 espera categoria mercado 2026-12 679,48
+2026-12-30 espera categoria fora 2026-12 255,22
+2026-12-30 espera categoria transporte 2026-12 75,36
+2026-12-30 espera categoria casa 2026-12 2.894,98
+2026-12-30 espera categoria saude 2026-12 89,90
+2026-12-30 espera categoria lazer 2026-12 151,90
+2026-12-30 espera categoria compras 2026-12 676,53
+nivela sim
+2026-12-30 espera dia 116,62
+2026-12-30 espera resta 102,37
+2026-12-30 espera amanha 119,46
+nivela nao
+
+# --- Defeito da primeira rodada, corrigido: em 27/12 a pessoa conferiu a fatura que fechou em 25/12. Esta compra é da fatura SEGUINTE, nunca conferida,
+# e mesmo assim o app pergunta "já estava na fatura que você informou?", com "Já estava" em destaque. Aceitar apaga a compra da fatura.
+2026-12-30 gasta preto 35,40 data=2026-12-26 cat=mercado nome="Mercado do dia 26" sim=nafatura
+2026-12-30 espera fatura preto 2027-01 195,27    # 114,97 + 44,90 + 35,40

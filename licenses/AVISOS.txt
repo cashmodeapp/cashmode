@@ -1,0 +1,27 @@
+CASH MODE: AVISOS DAS BIBLIOTECAS
+
+O Cash Mode é distribuído sob a licença GNU General Public License, versão 3. O texto completo acompanha o app (GPL-3.0.txt).
+
+O app inclui as partes abaixo, feitas por outras pessoas. Cada uma segue a própria licença, e o texto completo de cada licença também acompanha o app (Apache-2.0.txt e Archivo-OFL.txt). Nenhuma delas foi modificada.
+
+NO ANDROID E NO IPHONE
+
+Kotlin (biblioteca padrão). Copyright JetBrains s.r.o. and Kotlin Programming Language contributors. Licença Apache 2.0. https://kotlinlang.org
+
+kotlinx.coroutines e kotlinx-atomicfu. Copyright JetBrains s.r.o. and contributors. Licença Apache 2.0. https://github.com/Kotlin/kotlinx.coroutines
+
+Compose (runtime). Copyright The Android Open Source Project. No iPhone, na edição Compose Multiplatform: Copyright JetBrains s.r.o. and respective authors and developers. Licença Apache 2.0. https://developer.android.com/jetpack/compose e https://github.com/JetBrains/compose-multiplatform
+
+Archivo (a letra do app). Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo). Licença SIL Open Font 1.1.
+
+SÓ NO ANDROID
+
+AndroidX (Jetpack): Activity, Annotation, AppCompat, Arch Core, Biometric, Collection, Compose (UI, Foundation, Animation, Material e Material 3), Core, Fragment, Lifecycle, Room, SavedState, SQLite, Startup, WorkManager e as partes de que elas dependem. Copyright The Android Open Source Project. Licença Apache 2.0. https://developer.android.com/jetpack/androidx
+
+JetBrains Java Annotations. Copyright JetBrains s.r.o. Licença Apache 2.0. https://github.com/JetBrains/java-annotations
+
+Guava ListenableFuture. Copyright The Guava Authors. Licença Apache 2.0. https://github.com/google/guava
+
+SÓ NO IPHONE
+
+Kotlin DOM API (kotlin-dom-api-compat). Copyright JetBrains s.r.o. and Kotlin Programming Language contributors. Licença Apache 2.0. https://kotlinlang.org
